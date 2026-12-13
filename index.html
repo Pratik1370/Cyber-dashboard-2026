@@ -232,6 +232,8 @@
   :root[data-theme="light"] .drawer{box-shadow:-12px 0 48px rgba(16,24,40,.18)}
   :root[data-theme="light"] thead th{background:#f3f4f7}
   :root[data-theme="light"] tbody tr:hover{background:#f7f8fa}
+  .rcbar{height:6px;background:var(--card-3);border-radius:3px;margin:0 0 10px;overflow:hidden}
+  .rcbar span{display:block;height:100%;border-radius:3px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
@@ -267,13 +269,16 @@
     <div class="cmp"><div class="cmp-head"><select id="cmpA"></select><span class="vs">vs</span><select id="cmpB"></select></div><div id="cmpBody"></div></div>
     <h2>Biggest incidents by scale <span class="h2n">— click a bar to open it</span></h2>
     <div class="card span2"><p class="cap">People / records exposed, log-weighted. Alleged figures flagged *.</p><div class="bars" id="barTop"></div></div>
+    <h2>Root causes <span class="h2n">— the structural weaknesses behind the breaches (an incident can have several · click to filter)</span></h2>
+    <div class="atk" id="causes"></div>
     <h2>What it means</h2>
     <div class="analysis">
       <div class="acard"><div class="ah"><span class="dot" style="background:var(--s1)"></span><h3>Why this is happening</h3></div><ul>
-        <li><b>The third party is the front door.</b> Flight Centre, Crown, Boost Juice, Ryanair/APEXX, Uber, Village Roadshow — breached through a supplier, loyalty platform, payment processor or review partner.</li>
-        <li><b>Attackers have industrialised.</b> DoorDash was hit using <span class="k">automated AI tooling</span>; standing groups run leak sites and list victims in batches.</li>
-        <li><b>Identity &amp; CI/CD are the new crown jewels.</b> Samsung, HashiCorp, GitHub, Pipedream — one credential now unlocks the software supply chain.</li>
-        <li><b>Timing is deliberate.</b> The Australian wave hit the pre-Christmas retail and parcel peak for maximum leverage.</li></ul></div>
+        <li><b>Surfaces grew faster than governance.</b> More cloud, more integrations, more retained data, more legacy — expanding faster than organisations can map, own or monitor it.</li>
+        <li><b>Identity is the new perimeter.</b> Samsung (contractor token), Pipedream (API keys), HashiCorp (CI), GitHub (OAuth), Nestlé (Entra ID) — one credential, everything behind it.</li>
+        <li><b>Data maximalism.</b> Australia Post kept real customer data in <i>pre-production test environments</i>; loyalty programmes (Woolworths, Dan Murphy's, Boost Juice) held far more personal data than the service needed.</li>
+        <li><b>Third parties are a symptom, not the disease.</b> Flight Centre, Crown, Ryanair/APEXX, Uber — the vendor was simply where the data or the credential had been placed.</li>
+        <li><b>Attackers have industrialised.</b> AI-assisted exploitation (DoorDash), standing extortion crews with leak sites, and timing aimed at the pre-Christmas peak.</li></ul></div>
       <div class="acard"><div class="ah"><span class="dot" style="background:var(--s2)"></span><h3>Who &amp; what is impacted</h3></div><ul>
         <li><b>People, at population scale.</b> Woolworths (~14M), DoorDash (~274M emails alleged), Maileva (22M), Australia Post (~5.3M).</li>
         <li><b>The most sensitive data is in play.</b> Monash IVF, Amplifon, KEPCO, AstraZeneca — coercion- and fraud-grade.</li>
@@ -285,10 +290,12 @@
         <li><b>Financial &amp; market hits.</b> Remediation, ransom pressure, Megaport's trading halt, lost peak revenue.</li>
         <li><b>Erosion of trust.</b> Banks, posties, supermarkets and hospitals falling together corrodes digital confidence.</li></ul></div>
       <div class="acard"><div class="ah"><span class="dot" style="background:var(--s6)"></span><h3>So what — the systems view</h3></div>
-        <p>Symptoms of a <b>tightly-coupled, interdependent system</b> where a shared vendor, cloud tenant, signing key or loyalty database is a single point of failure feeding dozens of organisations.</p><ul>
-        <li><b>Resilience &gt; prevention.</b> Breaches are a <i>when</i>; the edge is detection latency and operating degraded.</li>
-        <li><b>Map your dependencies</b> and <b>minimise &amp; segment data.</b></li>
-        <li><b>Assume the human layer is targeted</b> — credentials and social engineering, not zero-days, opened most doors.</li></ul></div>
+        <p>One structural gap sits under almost all of these: organisations have <b>expanded their dependency and data surface faster than they can govern it</b>. Third-party, cloud, legacy and human failures are different symptoms of that same gap — which makes it a leadership and governance question, not only an IT one.</p><ul>
+        <li><b>Know what you hold.</b> Inventory and minimise data; delete what you don't need; keep production data out of test.</li>
+        <li><b>Govern identity like critical infrastructure.</b> Least privilege, short-lived credentials, secrets rotation, monitored service accounts.</li>
+        <li><b>Map dependencies.</b> Vendors, cloud tenants, integrations — and who can reach what in a single hop.</li>
+        <li><b>Retire legacy deliberately.</b> Data nobody owns is data nobody protects.</li>
+        <li><b>Resilience over prevention.</b> Breaches are a <i>when</i>; the edge is detection latency and the ability to operate degraded.</li></ul></div>
     </div>
   </section>
 
@@ -456,7 +463,7 @@ function whyMatters(d){
   return"A reminder that mid-size organisations and their contact data are routine targets; the practical harm is more convincing scams aimed at those exposed.";}
 
 // ---------- state ----------
-const state={region:null,sector:null,vector:null,q:'',view:'exec'};
+const state={region:null,sector:null,vector:null,cause:null,q:'',view:'exec'};
 let sortK='dateISO',sortDir=-1;
 const $=s=>document.querySelector(s);
 const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -468,6 +475,7 @@ function match(d,except){
   if(state.region&&except!=='region'&&d.region!==state.region)return false;
   if(state.sector&&except!=='sector'&&sectorGroup(d)!==state.sector)return false;
   if(state.vector&&except!=='vector'&&vectorCat(d)!==state.vector)return false;
+  if(state.cause&&except!=='cause'&&!rootCauses(d).includes(state.cause))return false;
   if(state.q){const h=(d.org+' '+d.what+' '+d.actor+' '+d.sector+' '+d.vector+' '+d.status).toLowerCase();if(!h.includes(state.q))return false;}
   return true;}
 const filtered=except=>DATA.filter(d=>match(d,except));
@@ -593,6 +601,33 @@ function buildActors(){
     return `<div class="actor" data-actor="${esc(a.n)}"><div class="an"><h4>${esc(a.n)}</h4><span class="ac">${c} incident${c!==1?'s':''}</span></div><p>${esc(a.d)}</p></div>`;}).join('');
 }
 
+// ---------- root causes (structural, multi-tag) ----------
+const ROOTS=[
+  {key:'Cloud & identity concentration',color:'--s1',desc:"One token, API key, build pipeline or cloud tenant unlocked everything behind it. Identity is the real control plane — and the most concentrated single point of failure.",test:(t,d)=>/token|api key|\bci\b|cloud|entra|oauth|tenant|latitude|signing/.test(t)},
+  {key:'Data retention & legacy',color:'--s2',desc:"Personal data held far beyond need — in loyalty databases, test environments and legacy platforms. The break-in was often incidental; how much was kept decided the damage.",test:(t,d)=>/test environment|pre-production|loyalty|rewards|members|legacy|\bdb\b/.test(t)},
+  {key:'Third-party & supply chain',color:'--s3',desc:"Breached through a vendor, platform or processor the brand doesn't control — usually because its data or credentials had been placed there.",test:(t,d)=>vectorCat(d)==='Third-party / supply chain'},
+  {key:'Unmanaged attack surface',color:'--s4',desc:"Internet-facing apps, portals and checkouts that drifted out of anyone's patching and monitoring loop.",test:(t,d)=>/vuln|skim|website|portal|hosting|checkout|ai tool/.test(t)},
+  {key:'Human layer',color:'--s5',desc:"Social engineering, phishing and insiders — people and access, not zero-days, opened the door.",test:(t,d)=>/social|phish|insider/.test(t)},
+  {key:'Disruption & availability',color:'--s7',desc:"Attacks aimed at stopping the business rather than stealing from it — DDoS, forced shutdowns and precautionary takedowns.",test:(t,d)=>/ddos|precaution/.test((d.vector||'').toLowerCase())||['Production halted','Online shopping down','Website offline','Taken offline','Trading halt'].includes(d.status)||/systems offline|back to paper/.test(t)},
+  {key:'Cause undisclosed',color:'--s6',desc:"No root cause made public yet — common early on, and a reminder that many organisations never explain how they were breached.",test:()=>false}
+];
+function rootCauses(d){
+  const t=(d.vector+' '+d.what+' '+d.status).toLowerCase();
+  const r=ROOTS.filter(x=>x.test(t,d)).map(x=>x.key);
+  return r.length?r:['Cause undisclosed'];}
+function buildCauses(){
+  const rows=filtered('cause'),n=rows.length||1,c={};
+  rows.forEach(d=>rootCauses(d).forEach(k=>c[k]=(c[k]||0)+1));
+  const el=$('#causes');if(!el)return;
+  el.innerHTML=ROOTS.filter(r=>c[r.key]).map(r=>{
+    const v=c[r.key],pct=Math.round(v/n*100),sel=state.cause===r.key,dim=state.cause&&!sel;
+    const ex=rows.filter(d=>rootCauses(d).includes(r.key)).slice(0,3).map(d=>d.org).join(', ');
+    return `<div class="atk-item${sel?' sel':''}" style="${dim?'opacity:.45':''}" data-dim="cause" data-key="${esc(r.key)}">
+      <div class="ah"><span class="ad" style="background:${cssv(r.color)}"></span><h4>${esc(r.key)}</h4><span class="ac">${v} · ${pct}%</span></div>
+      <div class="rcbar"><span style="width:${pct}%;background:${cssv(r.color)}"></span></div>
+      <p>${esc(r.desc)}</p><div class="ex"><b>Seen in:</b> ${esc(ex)}${v>3?'…':''}</div></div>`;}).join('');
+}
+
 // ---------- governance: Essential Eight + frameworks ----------
 const E8=[
   ['Application control',1],['Patch applications',2],['Microsoft Office macro settings',2],['User application hardening',1],
@@ -632,7 +667,7 @@ function renderTable(){
 
 // ---------- chips / region tabs ----------
 function renderChips(){
-  const parts=[];if(state.region)parts.push(['region',state.region]);if(state.sector)parts.push(['sector',state.sector]);if(state.vector)parts.push(['vector',state.vector]);if(state.q)parts.push(['q','“'+state.q+'”']);
+  const parts=[];if(state.region)parts.push(['region',state.region]);if(state.sector)parts.push(['sector',state.sector]);if(state.vector)parts.push(['vector',state.vector]);if(state.cause)parts.push(['cause',state.cause]);if(state.q)parts.push(['q','“'+state.q+'”']);
   const el=$('#chips');if(!parts.length){el.innerHTML='<span class="hint">No filters active — use the region pills or click any chart / attack card to drill in. Filters apply across all four views.</span>';return;}
   el.innerHTML=parts.map(([d,l])=>`<span class="chip">${esc(l)}<span class="x" data-clear="${d}">×</span></span>`).join('')+`<button class="clr" id="clrAll">Clear all</button>`;}
 function renderTabs(){
@@ -665,7 +700,7 @@ const REFS={
 function buildRefs(){const html=Object.entries(REFS).map(([g,list])=>`<div class="rg"><h4>${esc(g)}</h4>${list.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div>`).join('');['#refs','#refsBottom'].forEach(id=>{const el=$(id);if(el)el.innerHTML=html;});}
 
 // ---------- orchestration ----------
-function redraw(){buildKPIs();buildTop();buildRegion();buildSector();buildSev();buildDonut();buildTimeline();buildAttack();renderTable();renderChips();renderTabs();}
+function redraw(){buildKPIs();buildTop();buildRegion();buildSector();buildSev();buildDonut();buildTimeline();buildAttack();buildCauses();renderTable();renderChips();renderTabs();}
 function staticBuild(){buildExec();buildCompare();buildActors();buildE8();buildFrameworks();buildRefs();}
 function toggle(dim,key){state[dim]=state[dim]===key?null:key;redraw();}
 
@@ -676,7 +711,7 @@ document.addEventListener('click',e=>{
   const inc=e.target.closest('[data-incident]');if(inc){openDrawer(+inc.dataset.incident);return;}
   const tab=e.target.closest('[data-region]');if(tab){state.region=tab.dataset.region==='All'?null:tab.dataset.region;redraw();return;}
   const x=e.target.closest('[data-clear]');if(x){state[x.dataset.clear]=x.dataset.clear==='q'?'':null;if(x.dataset.clear==='q')$('#search').value='';redraw();return;}
-  if(e.target.id==='clrAll'){state.region=state.sector=state.vector=null;state.q='';$('#search').value='';redraw();return;}
+  if(e.target.id==='clrAll'){state.region=state.sector=state.vector=state.cause=null;state.q='';$('#search').value='';redraw();return;}
 });
 $('#scrim').addEventListener('click',closeDrawer);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
