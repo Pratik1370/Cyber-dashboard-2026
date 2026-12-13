@@ -217,6 +217,21 @@
   .srcnote .dd{width:7px;height:7px;border-radius:50%;background:var(--good);flex:none}
   .srcnote.fallback .dd{background:var(--warning)}
   .srcnote b{color:var(--text-primary)}
+  /* ---- visual refinements ---- */
+  :root{--shadow-sm:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.07);--shadow-md:0 6px 18px rgba(16,24,40,.10)}
+  :root[data-theme="light"]{--page:#f5f6f8;--card-2:#f7f8fa;--card-3:#eef0f3;--hairline:rgba(16,24,40,0.09)}
+  :root[data-theme="light"] body{background:linear-gradient(180deg,#f7f8fa 0%,#f3f4f7 100%);background-attachment:fixed}
+  .card,.kpi,.etile,.cmp,.atk-item,.e8,.gt,.actor,.tbl-scroll,.vtabs,.banner,.ill{border-radius:14px}
+  :root[data-theme="light"] .card,:root[data-theme="light"] .kpi,:root[data-theme="light"] .etile,:root[data-theme="light"] .cmp,:root[data-theme="light"] .atk-item,:root[data-theme="light"] .e8,:root[data-theme="light"] .gt,:root[data-theme="light"] .actor,:root[data-theme="light"] .tbl-scroll,:root[data-theme="light"] .vtabs,:root[data-theme="light"] .banner,:root[data-theme="light"] .ill{box-shadow:var(--shadow-sm)}
+  .card,.etile,.atk-item,.actor,.kpi{transition:box-shadow .16s,transform .16s,border-color .16s}
+  :root[data-theme="light"] .atk-item:hover,:root[data-theme="light"] .actor:hover{box-shadow:var(--shadow-md);transform:translateY(-1px)}
+  h1{font-size:27px;letter-spacing:-0.02em}
+  .kpi .v,.etile .ev,.gt .v{letter-spacing:-0.03em}
+  .vtab.on{box-shadow:0 2px 10px color-mix(in srgb,var(--s1) 42%,transparent)}
+  .kpi,.etile{padding:16px 16px 14px}
+  :root[data-theme="light"] .drawer{box-shadow:-12px 0 48px rgba(16,24,40,.18)}
+  :root[data-theme="light"] thead th{background:#f3f4f7}
+  :root[data-theme="light"] tbody tr:hover{background:#f7f8fa}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
