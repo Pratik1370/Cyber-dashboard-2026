@@ -726,7 +726,7 @@ $('#cmpB').addEventListener('change',buildCompare);
 
 function updateSourceNote(){const el=$('#srcNote');if(!el)return;
   el.classList.toggle('fallback',DATA_SRC==='built-in sample');
-  el.innerHTML=`<span class="dd"></span>Data source: <b>${esc(DATA_SRC)}</b> · ${DATA.length} incidents loaded.${DATA_SRC==='built-in sample'?' (Add an <b>incidents.xlsx</b> or <b>incidents.csv</b> beside this page — e.g. in your GitHub repo — to drive it from your own data.)':' Edit that file and re-publish to update the dashboard.'}`;}
+  el.innerHTML=`<span class="dd"></span>Data source: <b>${esc(DATA_SRC)}</b> · ${DATA.length} incidents loaded.${DATA_SRC==='built-in sample'?' (Add an <b>incidents.xlsx</b> or <b>incidents.csv</b> beside this page — e.g. in your GitHub repo — to drive it from your own data.)':''}`;}
 
 function init(){renderViewTabs();initCompareSelects();staticBuild();redraw();updateSourceNote();}
 
