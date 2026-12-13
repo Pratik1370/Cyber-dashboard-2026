@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Threat & Risk Intelligence — Last 30 Days (13 Nov–13 Dec 2026)</title>
+<style>
+  :root{
+    color-scheme: dark;
+    --surface-1:#191919; --page:#0b0b0b; --card:#202020; --card-2:#262626; --card-3:#2e2e2e;
+    --text-primary:#efefef; --text-secondary:#9c9c9c; --hairline:rgba(255,255,255,0.10);
+    --grid:#303030; --baseline:#474747;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263;
+    --good:#0aac23; --warning:#fbb315; --serious:#f18a59; --critical:#dc3c3d;
+  }
+  :root[data-theme="light"]{
+    color-scheme: light;
+    --surface-1:#ffffff; --page:#f4f5f7; --card:#ffffff; --card-2:#f6f7f9; --card-3:#eceef1;
+    --text-primary:#191919; --text-secondary:#666666; --hairline:rgba(11,11,11,0.10);
+    --grid:#e7e7e7; --baseline:#c2c2c2;
+    --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2; --s8:#ec4647;
+    --good:#0aac23; --warning:#fbb315; --serious:#f18a59; --critical:#dc3c3d;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--page);color:var(--text-primary);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1200px;margin:0 auto;padding:26px 20px 90px}
+  header.top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px}
+  h1{font-size:25px;line-height:1.2;margin:0 0 6px;font-weight:700;letter-spacing:-0.01em}
+  .sub{color:var(--text-secondary);font-size:14px;max-width:780px}
+  .toggle{border:1px solid var(--hairline);background:var(--card);color:var(--text-primary);border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer;white-space:nowrap}
+  .toggle:hover{background:var(--card-2)}
+  .banner{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--hairline);border-left:3px solid var(--warning);border-radius:10px;padding:11px 14px;margin:16px 0 16px;font-size:12.5px;color:var(--text-secondary)}
+  .banner b{color:var(--text-primary)}
+  /* view tabs */
+  .vtabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:6px;margin:0 0 16px;flex-wrap:wrap}
+  .vtab{flex:1;min-width:150px;border:none;background:none;color:var(--text-secondary);border-radius:8px;padding:11px 12px;font-size:13.5px;cursor:pointer;font-family:inherit;text-align:center;transition:.12s}
+  .vtab:hover{background:var(--card-2);color:var(--text-primary)}
+  .vtab.on{background:var(--s1);color:#fff;font-weight:650}
+  .vtab small{display:block;font-size:10.5px;opacity:.8;font-weight:400;margin-top:1px}
+  /* filter bar */
+  .tabs{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+  .tab{border:1px solid var(--hairline);background:var(--card);color:var(--text-secondary);border-radius:999px;padding:6px 13px;font-size:12.5px;cursor:pointer;transition:.12s}
+  .tab:hover{color:var(--text-primary);background:var(--card-2)}
+  .tab.on{background:var(--s1);border-color:var(--s1);color:#fff;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:28px;margin-bottom:14px}
+  .chip{display:inline-flex;align-items:center;gap:7px;background:var(--card-3);border:1px solid var(--hairline);border-radius:999px;padding:5px 9px 5px 11px;font-size:12.5px}
+  .chip .x{cursor:pointer;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;background:var(--hairline);font-size:12px;line-height:1}
+  .chip .x:hover{background:var(--critical);color:#fff}
+  .chips .clr{color:var(--s1);font-size:12.5px;cursor:pointer;border:none;background:none;padding:4px}
+  .chips .hint{color:var(--text-secondary);font-size:12.5px}
+  .view{display:none}.view.on{display:block}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-secondary);font-weight:600;margin:26px 0 13px;display:flex;align-items:baseline;gap:10px}
+  h2:first-child{margin-top:8px}
+  h2 .h2n{text-transform:none;letter-spacing:0;font-weight:400;font-size:12px}
+  .exleg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--text-secondary);margin:-4px 0 12px}
+  .exleg b{color:var(--text-primary);font-weight:600}
+  .exleg .d{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+  .exec{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .etile{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:14px 15px 12px;position:relative;overflow:hidden}
+  .etile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px}
+  .etile.data::before{background:var(--good)}.etile.samp::before{background:var(--text-secondary);opacity:.5}
+  .etile .et{font-size:11px;color:var(--text-secondary);display:flex;align-items:center;gap:6px;margin-bottom:6px}
+  .etile .et .tg{font-size:9px;text-transform:uppercase;letter-spacing:.05em;padding:1px 5px;border-radius:4px;border:1px solid var(--hairline);white-space:nowrap}
+  .etile .et .tg.data{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,transparent)}
+  .etile .et .tg.samp{color:var(--text-secondary)}
+  .etile .ev{font-size:26px;font-weight:700;letter-spacing:-0.02em;line-height:1.05}
+  .etile .es{font-size:11px;color:var(--text-secondary);margin-top:5px}
+  .etile.wide{grid-column:span 2}
+  .sevbar{display:flex;height:16px;border-radius:5px;overflow:hidden;margin:8px 0 7px;gap:2px}
+  .sevbar span{display:block}
+  .sevkey{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--text-secondary)}
+  .sevkey i{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:4px;vertical-align:middle}
+  .trend{display:flex;align-items:baseline;gap:8px}.trend .ar{font-size:18px}
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-bottom:4px}
+  .kpi{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:15px 15px 13px}
+  .kpi .v{font-size:29px;font-weight:700;letter-spacing:-0.02em;line-height:1.05}
+  .kpi .l{font-size:12px;color:var(--text-secondary);margin-top:6px}
+  .kpi .n{font-size:11px;color:var(--text-secondary);margin-top:7px;opacity:.85}
+  .cmp{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:18px}
+  .cmp-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .cmp-head select{background:var(--card-2);border:1px solid var(--hairline);color:var(--text-primary);border-radius:8px;padding:8px 11px;font-size:13px;font-family:inherit;font-weight:600}
+  .cmp-head .vs{color:var(--text-secondary);font-size:13px}
+  .cmprow{display:grid;grid-template-columns:1fr 150px 1fr;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--hairline);font-size:13px}
+  .cmprow:last-child{border-bottom:none}
+  .cmprow .m{text-align:center;color:var(--text-secondary);font-size:11.5px}
+  .cmprow .a,.cmprow .b{display:flex;align-items:center;gap:8px}
+  .cmprow .b{flex-direction:row-reverse;text-align:right}
+  .cmprow .v{font-weight:650;font-variant-numeric:tabular-nums}
+  .cmprow .mb{height:8px;border-radius:4px;min-width:3px}
+  .cmprow .a .mb{background:var(--s1)}.cmprow .b .mb{background:var(--s2)}
+  .cmprow.win-a .a .v{color:var(--s1)}.cmprow.win-b .b .v{color:var(--s2)}
+  .cmprow .mbwrap{flex:1}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:17px 18px 15px;min-width:0}
+  .card h3{margin:0 0 2px;font-size:15px;font-weight:650}
+  .card .cap{color:var(--text-secondary);font-size:12px;margin:0 0 13px}
+  .card .cap b{color:var(--text-primary)}
+  .span2{grid-column:1 / -1}
+  .bars{display:flex;flex-direction:column;gap:8px}
+  .bar-row{display:grid;grid-template-columns:150px 1fr 54px;align-items:center;gap:10px;font-size:13px;border-radius:6px;padding:2px 4px;margin:0 -4px}
+  .bar-row.clk{cursor:pointer}.bar-row.clk:hover{background:var(--card-2)}
+  .bar-row.dim{opacity:.32}.bar-row.sel{background:var(--card-2)}
+  .bar-row .lab{color:var(--text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar-row.sel .lab{font-weight:650}
+  .bar-track{background:var(--card-2);border-radius:5px;height:18px;overflow:hidden}
+  .bar-row.clk:hover .bar-track,.bar-row.sel .bar-track{background:var(--card-3)}
+  .bar-fill{height:100%;border-radius:5px 4px 4px 5px;min-width:2px;transition:width .25s}
+  .bar-row .val{text-align:right;color:var(--text-secondary);font-variant-numeric:tabular-nums;font-size:12px}
+  .tl{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:6px}
+  .tl .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
+  .tl .stick{width:100%;max-width:16px;background:var(--s1);border-radius:3px 3px 0 0;min-height:2px;transition:height .25s}
+  .tl-axis{display:flex;justify-content:space-between;color:var(--text-secondary);font-size:11px;margin-top:8px}
+  .donut-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .legend{display:flex;flex-direction:column;gap:6px;font-size:12.5px;min-width:180px}
+  .legend .li{display:flex;align-items:center;gap:8px;cursor:pointer;padding:2px 4px;border-radius:5px;margin:0 -4px}
+  .legend .li:hover{background:var(--card-2)}.legend .li.dim{opacity:.35}.legend .li.sel{background:var(--card-2);font-weight:600}
+  .legend .sw{width:11px;height:11px;border-radius:3px;flex:none}
+  .legend .lv{margin-left:auto;color:var(--text-secondary);font-variant-numeric:tabular-nums;font-size:12px}
+  #donut circle{cursor:pointer}
+  .atk{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .atk-item{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:16px 17px;cursor:pointer;transition:.12s}
+  .atk-item:hover{background:var(--card-2)}
+  .atk-item.sel{outline:2px solid var(--s1);outline-offset:-2px}
+  .atk-item .ah{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .atk-item .ad{width:10px;height:10px;border-radius:3px;flex:none}
+  .atk-item h4{margin:0;font-size:14.5px;font-weight:650;flex:1}
+  .atk-item .ac{font-size:12px;color:var(--text-secondary);font-variant-numeric:tabular-nums}
+  .atk-item p{margin:0 0 8px;font-size:13px}
+  .atk-item .ex{font-size:12px;color:var(--text-secondary)}.atk-item .ex b{color:var(--text-primary);font-weight:600}
+  .actors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .actor{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:14px 15px;cursor:pointer;transition:.12s}
+  .actor:hover{background:var(--card-2)}
+  .actor .an{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:5px}
+  .actor h4{margin:0;font-size:14px;font-weight:650}
+  .actor .ac{font-size:11.5px;color:var(--text-secondary);white-space:nowrap}
+  .actor p{margin:0;font-size:12px;color:var(--text-secondary)}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;align-items:center}
+  .controls input{flex:1;min-width:200px;background:var(--card);border:1px solid var(--hairline);color:var(--text-primary);border-radius:8px;padding:9px 12px;font-size:13px;font-family:inherit}
+  .count{color:var(--text-secondary);font-size:12px;margin-left:auto}
+  .tbl-scroll{overflow-x:auto;border:1px solid var(--hairline);border-radius:12px;background:var(--card)}
+  table{border-collapse:collapse;width:100%;font-size:13px;min-width:880px}
+  thead th{position:sticky;top:0;background:var(--card-2);text-align:left;padding:11px 12px;font-weight:600;font-size:12px;color:var(--text-secondary);border-bottom:1px solid var(--hairline);cursor:pointer;white-space:nowrap;user-select:none}
+  thead th:hover{color:var(--text-primary)}thead th .ar{opacity:.5;font-size:10px}
+  tbody td{padding:10px 12px;border-bottom:1px solid var(--hairline);vertical-align:top}
+  tbody tr{cursor:pointer}tbody tr:hover{background:var(--card-2)}tbody tr:last-child td{border-bottom:none}
+  td.org{font-weight:600;min-width:150px}
+  td.rec{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--hairline);white-space:nowrap}
+  .pill.au{background:color-mix(in srgb,var(--s1) 20%,transparent)}.pill.gl{background:color-mix(in srgb,var(--s3) 22%,transparent)}
+  .sv{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:5px;color:#0b0b0b}
+  .tag{font-size:10px;color:var(--warning);border:1px solid var(--warning);border-radius:4px;padding:0 4px;margin-left:5px;vertical-align:middle}
+  .empty{padding:34px;text-align:center;color:var(--text-secondary);font-size:14px}
+  /* essential eight */
+  .ill{display:flex;gap:9px;align-items:flex-start;background:var(--card);border:1px solid var(--hairline);border-left:3px solid var(--text-secondary);border-radius:10px;padding:11px 14px;margin:-4px 0 14px;font-size:12.5px;color:var(--text-secondary)}
+  .ill b{color:var(--text-primary)}
+  .e8{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:18px 20px}
+  .e8-row{display:grid;grid-template-columns:230px 1fr 90px;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid var(--hairline);font-size:13px}
+  .e8-row:last-child{border-bottom:none}
+  .e8-row .en{display:flex;align-items:center;gap:8px}
+  .e8-row .enn{width:20px;height:20px;border-radius:5px;background:var(--card-3);display:grid;place-items:center;font-size:11px;color:var(--text-secondary);flex:none}
+  .e8-meter{display:flex;gap:3px;position:relative}
+  .e8-seg{flex:1;height:16px;border-radius:3px;background:var(--card-3);position:relative}
+  .e8-seg.f{background:var(--good)}.e8-seg.u{background:var(--warning)}
+  .e8-seg.tgt::after{content:"";position:absolute;right:-3px;top:-3px;bottom:-3px;width:2px;background:var(--text-primary);opacity:.6}
+  .e8-lv{text-align:right;font-variant-numeric:tabular-nums;font-size:12px;color:var(--text-secondary)}
+  .e8-lv b{color:var(--text-primary)}
+  .e8-head{display:grid;grid-template-columns:230px 1fr 90px;gap:14px;font-size:11px;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.05em;padding-bottom:8px;border-bottom:1px solid var(--hairline);margin-bottom:4px}
+  .fw{width:100%;border-collapse:collapse;font-size:13px}
+  .fw th,.fw td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--hairline)}
+  .fw th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text-secondary);font-weight:600}
+  .fw tr:last-child td{border-bottom:none}
+  .badge{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px}
+  .gtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+  .gt{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:14px 15px;position:relative;overflow:hidden}
+  .gt::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--text-secondary);opacity:.5}
+  .gt .v{font-size:24px;font-weight:700}.gt .l{font-size:11.5px;color:var(--text-secondary);margin-top:4px}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.2s;z-index:40}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:430px;max-width:92vw;background:var(--card);border-left:1px solid var(--hairline);transform:translateX(100%);transition:transform .22s;z-index:50;overflow-y:auto;box-shadow:-10px 0 40px rgba(0,0,0,.3)}
+  .drawer.on{transform:translateX(0)}
+  .drawer .dh{padding:22px 24px 16px;border-bottom:1px solid var(--hairline);position:sticky;top:0;background:var(--card)}
+  .drawer .dh .close{float:right;cursor:pointer;color:var(--text-secondary);font-size:22px;line-height:1;border:none;background:none}
+  .drawer h3{margin:0 10px 8px 0;font-size:20px;font-weight:700;letter-spacing:-0.01em}
+  .drawer .dmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .drawer .body{padding:18px 24px 40px}
+  .field{margin-bottom:16px}
+  .field .fl{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--text-secondary);margin-bottom:4px}
+  .field .fv{font-size:14px}.field .fv.big{font-size:17px;font-weight:650}
+  .why{background:var(--card-2);border:1px solid var(--hairline);border-left:3px solid var(--s1);border-radius:9px;padding:13px 15px;font-size:13.5px}
+  .why .fl{color:var(--s1)}
+  .st{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;font-weight:600}
+  .analysis{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .acard{background:var(--card);border:1px solid var(--hairline);border-radius:12px;padding:19px 20px 15px}
+  .acard .ah{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .acard .dot{width:9px;height:9px;border-radius:50%;flex:none}
+  .acard h3{margin:0;font-size:16px;font-weight:650}
+  .acard p{margin:0 0 10px;font-size:13.5px}.acard ul{margin:0;padding-left:18px;font-size:13.5px}
+  .acard li{margin-bottom:8px}.acard .k{color:var(--text-secondary)}
+  .refs{columns:2;column-gap:28px;font-size:12.5px}
+  .refs .rg{break-inside:avoid;margin-bottom:14px}
+  .refs h4{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary)}
+  .refs a{color:var(--s1);text-decoration:none;display:block;padding:2px 0;word-break:break-word}
+  .refs a:hover{text-decoration:underline}
+  .foot{color:var(--text-secondary);font-size:12px;margin-top:22px;border-top:1px solid var(--hairline);padding-top:16px}
+  @media(max-width:860px){
+    .exec,.gtiles{grid-template-columns:repeat(2,1fr)}.etile.wide{grid-column:span 2}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .cards,.atk,.analysis,.actors{grid-template-columns:1fr}
+    .refs{columns:1}
+    .bar-row{grid-template-columns:110px 1fr 48px}
+    .cmprow{grid-template-columns:1fr 92px 1fr}
+    .e8-row,.e8-head{grid-template-columns:120px 1fr 64px}
+    .vtab{min-width:120px}
+  }
+  .srcnote{font-size:12px;color:var(--text-secondary);margin:-4px 0 14px;display:flex;align-items:center;gap:7px}
+  .srcnote .dd{width:7px;height:7px;border-radius:50%;background:var(--good);flex:none}
+  .srcnote.fallback .dd{background:var(--warning)}
+  .srcnote b{color:var(--text-primary)}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Cyber Threat &amp; Risk Intelligence — Last 30 Days</h1>
+      <div class="sub">Significant cyber incidents disclosed worldwide, <b>13 Nov–13 Dec 2026</b>. Four views, one dataset. Region filter and chart drill-downs apply across every view. Compiled 13 Dec 2026.</div>
+    </div>
+    <button class="toggle" id="themeBtn">◐ Light / Dark</button>
+  </header>
+
+  <div class="banner"><div>⚠️ <b>Scope &amp; caveats.</b> A curated view of the most significant / widely-reported incidents — <b>not exhaustive</b>. Figures tagged <span class="tag">alleged</span> come from attackers/sellers, unconfirmed. Internal-posture and governance figures are <b>illustrative placeholders</b> — in a real deployment they'd be fed by your SIEM, EDR, identity and GRC tooling.</div></div>
+
+  <div class="srcnote" id="srcNote"><span class="dd"></span>Loading data…</div>
+
+  <div class="vtabs" id="vtabs"></div>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="chips" id="chips"></div>
+  <div class="kpis" id="kpis"></div>
+
+  <!-- EXECUTIVE -->
+  <section class="view on" id="view-exec">
+    <h2>Executive posture <span class="h2n">— board-level indicators</span></h2>
+    <div class="exleg">
+      <span><span class="d" style="background:var(--good)"></span><b>From the incident data</b> — computed from the events</span>
+      <span><span class="d" style="background:var(--text-secondary)"></span><b>Illustrative</b> — would come from your SIEM/EDR/vuln tools</span>
+    </div>
+    <div class="exec" id="exec"></div>
+    <h2>Compare regions</h2>
+    <div class="cmp"><div class="cmp-head"><select id="cmpA"></select><span class="vs">vs</span><select id="cmpB"></select></div><div id="cmpBody"></div></div>
+    <h2>Biggest incidents by scale <span class="h2n">— click a bar to open it</span></h2>
+    <div class="card span2"><p class="cap">People / records exposed, log-weighted. Alleged figures flagged *.</p><div class="bars" id="barTop"></div></div>
+    <h2>What it means</h2>
+    <div class="analysis">
+      <div class="acard"><div class="ah"><span class="dot" style="background:var(--s1)"></span><h3>Why this is happening</h3></div><ul>
+        <li><b>The third party is the front door.</b> Flight Centre, Crown, Boost Juice, Ryanair/APEXX, Uber, Village Roadshow — breached through a supplier, loyalty platform, payment processor or review partner.</li>
+        <li><b>Attackers have industrialised.</b> DoorDash was hit using <span class="k">automated AI tooling</span>; standing groups run leak sites and list victims in batches.</li>
+        <li><b>Identity &amp; CI/CD are the new crown jewels.</b> Samsung, HashiCorp, GitHub, Pipedream — one credential now unlocks the software supply chain.</li>
+        <li><b>Timing is deliberate.</b> The Australian wave hit the pre-Christmas retail and parcel peak for maximum leverage.</li></ul></div>
+      <div class="acard"><div class="ah"><span class="dot" style="background:var(--s2)"></span><h3>Who &amp; what is impacted</h3></div><ul>
+        <li><b>People, at population scale.</b> Woolworths (~14M), DoorDash (~274M emails alleged), Maileva (22M), Australia Post (~5.3M).</li>
+        <li><b>The most sensitive data is in play.</b> Monash IVF, Amplifon, KEPCO, AstraZeneca — coercion- and fraud-grade.</li>
+        <li><b>Operations, not only data.</b> LG Energy halted 15 plants; Woolworths shut online shopping; NAB's app went dark.</li>
+        <li><b>Employees too.</b> Australia Post staff, Deloitte payroll (SSNs), HYBE medical records.</li></ul></div>
+      <div class="acard"><div class="ah"><span class="dot" style="background:var(--critical)"></span><h3>Consequences</h3></div><ul>
+        <li><b>Fraud &amp; social engineering surge.</b> Contact data and loyalty IDs fuel phishing, SIM-swap and account-takeover.</li>
+        <li><b>Regulatory &amp; legal exposure.</b> OAIC was at a record 1,327 breach notifications in 2025–26; investigations follow.</li>
+        <li><b>Financial &amp; market hits.</b> Remediation, ransom pressure, Megaport's trading halt, lost peak revenue.</li>
+        <li><b>Erosion of trust.</b> Banks, posties, supermarkets and hospitals falling together corrodes digital confidence.</li></ul></div>
+      <div class="acard"><div class="ah"><span class="dot" style="background:var(--s6)"></span><h3>So what — the systems view</h3></div>
+        <p>Symptoms of a <b>tightly-coupled, interdependent system</b> where a shared vendor, cloud tenant, signing key or loyalty database is a single point of failure feeding dozens of organisations.</p><ul>
+        <li><b>Resilience &gt; prevention.</b> Breaches are a <i>when</i>; the edge is detection latency and operating degraded.</li>
+        <li><b>Map your dependencies</b> and <b>minimise &amp; segment data.</b></li>
+        <li><b>Assume the human layer is targeted</b> — credentials and social engineering, not zero-days, opened most doors.</li></ul></div>
+    </div>
+  </section>
+
+  <!-- OPERATIONAL -->
+  <section class="view" id="view-ops">
+    <h2>Operational tempo <span class="h2n">— disclosures per day across the window</span></h2>
+    <div class="card"><div class="tl" id="timeline"></div><div class="tl-axis"><span>13 Nov</span><span>28 Nov</span><span>13 Dec</span></div></div>
+    <h2>Incident register <span class="h2n">— live list, click a row for detail &amp; remediation note</span></h2>
+    <div class="controls"><input id="search" type="text" placeholder="Search organisation, data, actor…"><span class="count" id="count"></span></div>
+    <div class="tbl-scroll"><table><thead><tr>
+      <th data-k="org">Organisation</th><th data-k="severity">Severity</th><th data-k="region">Region</th>
+      <th data-k="sector">Sector</th><th data-k="dateISO">Date</th><th data-k="records">Affected</th>
+      <th data-k="vector">Cause / vector</th><th data-k="status">Status</th>
+    </tr></thead><tbody id="tbody"></tbody></table></div>
+  </section>
+
+  <!-- GOVERNANCE & COMPLIANCE -->
+  <section class="view" id="view-gov">
+    <div class="ill"><div>🏛️ <b>Illustrative view.</b> These governance figures are sample placeholders showing how the view would look. In a real deployment they'd be populated from your GRC platform, audit findings, and Essential Eight / ISO 27001 assessments. The incident data in the other views is real.</div></div>
+    <h2>ACSC Essential Eight maturity <span class="h2n">— illustrative current vs target (ML0–ML3)</span></h2>
+    <div class="e8"><div class="e8-head"><span>Mitigation strategy</span><span>Maturity (ML1 · ML2 · ML3)</span><span class="e8-lv">Level</span></div><div id="e8"></div></div>
+    <h2>Compliance &amp; governance frameworks</h2>
+    <div class="tbl-scroll"><table class="fw"><thead><tr><th>Framework / obligation</th><th>Relevance</th><th>Illustrative status</th></tr></thead><tbody id="frameworks"></tbody></table></div>
+    <div class="gtiles" id="gtiles"></div>
+    <h2>References &amp; sources <span class="h2n">— incident data</span></h2>
+    <div class="refs" id="refs"></div>
+  </section>
+
+  <!-- THREAT INTELLIGENCE -->
+  <section class="view" id="view-ti">
+    <h2>Attack patterns &amp; techniques <span class="h2n">— how these breaches happened (click to filter)</span></h2>
+    <div class="atk" id="attack"></div>
+    <h2>Threat landscape</h2>
+    <div class="cards">
+      <div class="card"><h3>How they got in <span id="selVector"></span></h3><p class="cap">Attack vector — click a slice or label to filter</p>
+        <div class="donut-wrap"><svg id="donut" width="148" height="148" viewBox="0 0 42 42" role="img" aria-label="Attack vector breakdown"></svg><div class="legend" id="donutLegend"></div></div></div>
+      <div class="card"><h3>Where <span id="selRegion"></span></h3><p class="cap">Incidents by region — click to filter</p><div class="bars" id="barRegion"></div></div>
+      <div class="card"><h3>Who got hit <span id="selSector"></span></h3><p class="cap">Incidents by sector — click to filter</p><div class="bars" id="barSector"></div></div>
+      <div class="card"><h3>Severity mix</h3><p class="cap">Incidents by assessed severity</p><div class="bars" id="barSev"></div></div>
+    </div>
+    <h2>Active threat actors <span class="h2n">— named groups in this window (click to search)</span></h2>
+    <div class="actors" id="actors"></div>
+  </section>
+
+  <h2 style="margin-top:36px">References &amp; sources</h2>
+  <div class="refs" id="refsBottom"></div>
+
+  <div class="foot">A snapshot for situational awareness, not a complete breach register. Record counts and attributions are as reported and often provisional. The Executive-posture internal metrics, the Essential Eight panel and the governance board are illustrative placeholders for the concept of an integrated reporting platform; the incident register, charts and attack analysis are built from the real disclosed events.</div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer"></aside>
+
+<script>
+const EMBEDDED = [
+  {org:"Coles",region:"Australia",sector:"Retail",dateISO:"2026-11-16",records:null,recordsLabel:"None confirmed",what:"IT-environment incident; no evidence customer, staff or supplier data taken",vector:"Not disclosed",actor:"Not disclosed",status:"Contained"},
+  {org:"Flight Centre",region:"Australia",sector:"Travel",dateISO:"2026-11-26",records:500000,recordsLabel:"~500,000 customers",what:"Overseas accommodation booking system; names, some passport details",vector:"Third-party supplier",actor:"Not disclosed",status:"Disclosed"},
+  {org:"Lorna Jane",region:"Australia",sector:"Retail",dateISO:"2026-11-30",records:null,recordsLabel:"Not stated",what:"Third-party supplier breach",vector:"Third-party",actor:"Not disclosed",status:"Reported"},
+  {org:"Dan Murphy's (Endeavour)",region:"Australia",sector:"Retail",dateISO:"2026-12-03",records:null,recordsLabel:"<0.5% of members",what:"My Dan's loyalty data: names, emails, phones, DOB; shared systems with Woolworths",vector:"Not disclosed",actor:"Not disclosed",status:"Disclosed"},
+  {org:"Monash IVF",region:"Australia",sector:"Healthcare",dateISO:"2026-12-04",records:18395,recordsLabel:"~18,395 client IDs",alleged:true,what:"Fertility/treatment records, Medicare, financial data copied; extortion deadline 13 Dec",vector:"Social engineering + web vuln",actor:"2027 Dataleaks",status:"Extortion ongoing"},
+  {org:"Woolworths Group",region:"Australia",sector:"Retail",dateISO:"2026-12-04",records:14000000,recordsLabel:"~14 million records",what:"Customer & Everyday Rewards DB accessed; advertised on a Russian-language forum; online shopping shut AU & NZ",vector:"Not disclosed",actor:"KrimCo (claimed)",status:"Online shopping down"},
+  {org:"Australia Post",region:"Australia",sector:"Government/Postal",dateISO:"2026-12-08",records:5300000,recordsLabel:"~5.3M + 335K staff",what:"Customer name/address/email and staff data (DOB, salary, super); no banking/ID docs",vector:"Pre-production test environments",actor:"Not disclosed",status:"Notifying"},
+  {org:"4WD Supacentre",region:"Australia",sector:"Retail",dateISO:"2026-12-09",records:null,recordsLabel:"Checkout cards 30 Nov–9 Dec",what:"Website tampering consistent with web skimming at checkout",vector:"Web skimming",actor:"Unknown",status:"Investigating"},
+  {org:"NAB",region:"Australia",sector:"Banking",dateISO:"2026-12-09",records:null,recordsLabel:"None (outage)",what:"Internet banking & app offline 2–3 hrs; no data taken",vector:"DDoS",actor:"Unclaimed",status:"Resolved"},
+  {org:"Bunnings (Wesfarmers)",region:"Australia",sector:"Retail",dateISO:"2026-12-10",records:70000,recordsLabel:"~70,000 records",what:"Customer & supplier names, emails, some phones; no cards/DOB/passwords",vector:"Account-linked vuln",actor:"Not disclosed",status:"Disclosed"},
+  {org:"Crown Resorts",region:"Australia",sector:"Hospitality/Gaming",dateISO:"2026-12-10",records:10000,recordsLabel:"~10,000 members",what:"Crown Rewards member data via a third-party provider",vector:"Third-party provider",actor:"Not disclosed",status:"Disclosed"},
+  {org:"Boost Juice (Retail Zoo)",region:"Australia",sector:"Food/Retail",dateISO:"2026-12-10",records:15000,recordsLabel:"~15,000 members",what:"Vibe Rewards: names, DOB, gender, mobile, email, postcode",vector:"Third-party loyalty provider",actor:"Not disclosed",status:"Disclosed"},
+  {org:"Qld Dept of Justice",region:"Australia",sector:"Government",dateISO:"2026-12-10",records:null,recordsLabel:"Not stated",what:"Government information may have been obtained",vector:"Phishing-linked",actor:"Not disclosed",status:"Investigating"},
+  {org:"Regional Australia Bank",region:"Australia",sector:"Banking",dateISO:"2026-12-10",records:null,recordsLabel:"Not stated",what:"Responding to incident; core banking reportedly not compromised",vector:"Not disclosed",actor:"Not disclosed",status:"Investigating"},
+  {org:"ForHealth Group",region:"Australia",sector:"Healthcare",dateISO:"2026-12-08",records:null,recordsLabel:"Not stated",what:"Some personal information accessed; listed on leak site",vector:"Not disclosed",actor:"2027 Dataleaks",status:"Disclosed"},
+  {org:"Black Dog Institute",region:"Australia",sector:"Healthcare/Charity",dateISO:"2026-12-10",records:null,recordsLabel:"Not stated",what:"Urged donors to cancel bank cards as a precaution",vector:"Not disclosed",actor:"Not disclosed",status:"Precautionary"},
+  {org:"4Cyte Pathology",region:"Australia",sector:"Healthcare",dateISO:"2026-12-08",records:null,recordsLabel:"Some staff records",what:"Unauthorised access on one device, contained; no test results accessed",vector:"Not disclosed",actor:"2027 Dataleaks",status:"Contained"},
+  {org:"Aged-care/health cluster (Regis, Estia, Cabrini, Albury Wodonga, Mind Australia, Latrobe CHS)",region:"Australia",sector:"Aged care/Healthcare",dateISO:"2026-12-07",records:null,recordsLabel:"Not stated",what:"Acknowledged incidents after being listed on the extortion leak site",vector:"Not disclosed",actor:"2027 Dataleaks",status:"Disclosed"},
+  {org:"Megaport / Latitude.sh",region:"Australia",sector:"Technology/Cloud",dateISO:"2026-12-08",records:null,recordsLabel:"Limited customer details",what:"Back-office DB accessed; Latitude.sh cloud unit affected; core network unaffected; trading halt",vector:"Not disclosed",actor:"Not named",status:"Trading halt"},
+  {org:"McPherson's",region:"Australia",sector:"Consumer goods",dateISO:"2026-12-10",records:null,recordsLabel:"Impact unconfirmed",what:"Unauthorised access disrupted order fulfilment; contained",vector:"Not disclosed",actor:"Not disclosed",status:"Contained"},
+  {org:"TFE Hotels",region:"Australia",sector:"Hospitality",dateISO:"2026-12-07",records:null,recordsLabel:"Guest contact details",what:"Guest booking data accessed; no financial/ID; app access restricted",vector:"Not disclosed",actor:"Not disclosed",status:"Disclosed"},
+  {org:"PetSure",region:"Australia",sector:"Insurance",dateISO:"2026-12-05",records:null,recordsLabel:"Limited customers",what:"Cloud storage behind customer portal accessed; names & contact details",vector:"Not disclosed",actor:"Not disclosed",status:"Contained"},
+  {org:"Village Roadshow / SEA LIFE Melbourne",region:"Australia",sector:"Entertainment",dateISO:"2026-12-08",records:null,recordsLabel:"Not quantified",what:"Third-party ticketing/booking breach; guest contact details, ticket barcodes; no payment",vector:"Third-party",actor:"Not disclosed",status:"Disclosed"},
+  {org:"JB Hi-Fi & Officeworks",region:"Australia",sector:"Retail",dateISO:"2026-12-08",records:null,recordsLabel:"Not quantified",what:"Shared review partner hacked; JB Hi-Fi portal exposed contact & partial payment info via host",vector:"Third-party / hosting",actor:"Not disclosed",status:"Disclosed"},
+  {org:"James Cook University",region:"Australia",sector:"Education",dateISO:"2026-12-10",records:null,recordsLabel:"Singapore students",what:"Late-November intrusion exposed current & former student data",vector:"Not disclosed",actor:"Not disclosed",status:"Confirmed"},
+  {org:"Malaysia Airlines",region:"Asia",sector:"Airline",dateISO:"2026-11-01",records:null,recordsLabel:"Not quantified",what:"Customer booking data via Amadeus exposed",vector:"Third-party (Amadeus)",actor:"Not named",status:"Reported"},
+  {org:"HYBE",region:"Asia",sector:"Entertainment",dateISO:"2026-11-02",records:null,recordsLabel:"Not quantified",what:"Employee medical records and financial details exposed",vector:"Unknown",actor:"Not named",status:"Notifying"},
+  {org:"SEGA (via Arara)",region:"Asia",sector:"Technology/Gaming",dateISO:"2026-11-09",records:2196044,recordsLabel:"2,196,044 emails",what:"Email addresses exposed via marketing supplier; no passwords/cards",vector:"Third-party (Arara)",actor:"Not named",status:"Disclosed"},
+  {org:"Nitori Holdings",region:"Asia",sector:"Retail",dateISO:"2026-11-09",records:37620000,recordsLabel:"up to 37.6M (max)",alleged:true,what:"Up to 37.62M customer records may have leaked (organisation's maximum)",vector:"Not disclosed",actor:"Not named",status:"Investigating"},
+  {org:"TSMC",region:"Asia",sector:"Manufacturing/Semis",dateISO:"2026-11-12",records:46000,recordsLabel:"46,000 (claimed)",alleged:true,what:"Records claimed stolen",vector:"Not disclosed",actor:"Claimed",status:"Claimed"},
+  {org:"City of Osaka (via TKC/Arara)",region:"Asia",sector:"Government",dateISO:"2026-11-13",records:1078713,recordsLabel:"1,078,713 emails",what:"Email addresses of residents who received city admin emails",vector:"Third-party",actor:"Not named",status:"Disclosed"},
+  {org:"KEPCO",region:"Asia",sector:"Energy/Utility",dateISO:"2026-11-22",records:1520000,recordsLabel:"~1.52M people",what:"IDs, contact & banking details, billing and employee records",vector:"Not disclosed",actor:"Not named",status:"Disclosed"},
+  {org:"PAYCO (NHN)",region:"Asia",sector:"Fintech",dateISO:"2026-12-06",records:5700000,recordsLabel:"~5.7M users + 360K merchants",what:"Connection IDs, membership numbers, names, mobiles, refund account details",vector:"Not disclosed",actor:"Not named",status:"Disclosed"},
+  {org:"Samsung Electronics",region:"Asia",sector:"Technology",dateISO:"2026-12-09",records:null,recordsLabel:"Tens of GB internal",what:"Compromised contractor token gave cloud access to internal files",vector:"Compromised token",actor:"Not named",status:"Reported"},
+  {org:"LG Energy Solution",region:"Asia",sector:"Manufacturing",dateISO:"2026-12-06",records:null,recordsLabel:"Operational (no data)",what:"Cyberattack forced shutdown of all 15 plants worldwide, incl. 8 US battery plants",vector:"Not identified",actor:"Not named",status:"Production halted"},
+  {org:"Maileva (La Poste)",region:"Europe",sector:"Postal/Services",dateISO:"2026-11-14",records:22000000,recordsLabel:"22 million people",what:"Names and postal addresses taken; some letter contents accessed",vector:"Not disclosed",actor:"Not named",status:"Disclosed"},
+  {org:"Transport for London",region:"Europe",sector:"Transport/Government",dateISO:"2026-11-18",records:265000,recordsLabel:"~265,000 (potential)",what:"Customer data potentially exposed",vector:"Not disclosed",actor:"Not named",status:"Investigating"},
+  {org:"Norwegian Air / Widerøe",region:"Europe",sector:"Airline",dateISO:"2026-11-13",records:144249,recordsLabel:"144,249 travellers",what:"Traveller data exposed via Amadeus",vector:"Third-party (Amadeus)",actor:"Not named",status:"Disclosed"},
+  {org:"Bazaarvoice vendor (Hornbach, Netrauta, Power, Betty Bossi)",region:"Europe",sector:"Retail",dateISO:"2026-12-02",records:null,recordsLabel:"No count published",what:"Order data, emails, names exposed via US vendor Bazaarvoice",vector:"Third-party (Bazaarvoice)",actor:"Not named",status:"Disclosed"},
+  {org:"Sonnen-Gesundheitszentrum",region:"Europe",sector:"Healthcare",dateISO:"2026-12-07",records:225000,recordsLabel:"up to 225,000 patients",what:"Ransomware accessed patient data; core systems offline; back to paper",vector:"Ransomware",actor:"Unknown",status:"Extortion confirmed"},
+  {org:"Nestlé",region:"Europe",sector:"Consumer goods",dateISO:"2026-12-10",records:null,recordsLabel:"No count",what:"Unauthorised access to employee, consumer & partner data (Microsoft Entra ID)",vector:"Not disclosed",actor:"Emperador & The Cabal (claimed)",status:"Disputed"},
+  {org:"Ryanair (via APEXX)",region:"Europe",sector:"Airline",dateISO:"2026-12-11",records:500000,recordsLabel:"~500,000 passengers",what:"Names, contact details & booking references via payment provider APEXX",vector:"Third-party payment provider",actor:"Not named",status:"Confirmed"},
+  {org:"AstraZeneca",region:"Europe",sector:"Pharma/Healthcare",dateISO:"2026-12-08",records:751000,recordsLabel:"751,000+ (claimed)",alleged:true,what:"Hackers claim names, contact, DOB & clinical histories; 1-day extortion ultimatum",vector:"Ransomware/extortion",actor:"Unnamed (earlier LAPSUS$)",status:"Claim unverified"},
+  {org:"Michigan State University",region:"North America",sector:"Education",dateISO:"2026-11-03",records:null,recordsLabel:"Not quantified",alleged:true,what:"Ransomware gang claims theft of university data",vector:"Ransomware",actor:"Unnamed gang",status:"Claimed"},
+  {org:"Delta Dental of Missouri",region:"North America",sector:"Insurance/Health",dateISO:"2026-11-05",records:48500,recordsLabel:"~48,500 (claimed)",alleged:true,what:"Email addresses claimed exposed",vector:"Not disclosed",actor:"Claimed",status:"Claimed"},
+  {org:"Amplifon Americas",region:"North America",sector:"Healthcare",dateISO:"2026-11-06",records:1332826,recordsLabel:"1,332,826 people",what:"Names, DOB, government IDs, health & insurance info, SSNs/financial for some",vector:"Not disclosed",actor:"Not named",status:"Notifying"},
+  {org:"Premise Health",region:"North America",sector:"Healthcare",dateISO:"2026-11-06",records:2760238,recordsLabel:"2,760,238 people",what:"Company data taken by an employee (insider)",vector:"Insider",actor:"Insider",status:"Notifying"},
+  {org:"Uber (via Fireworks AI)",region:"North America",sector:"Technology",dateISO:"2026-11-13",records:149346,recordsLabel:"149,346 people",what:"Driver licence information exposed via AI vendor",vector:"Third-party (Fireworks AI)",actor:"Not named",status:"Disclosed"},
+  {org:"JPMorgan Chase (vendors)",region:"North America",sector:"Finance",dateISO:"2026-11-19",records:16000,recordsLabel:"16,000+ emails",what:"Email addresses exposed via third-party vendors",vector:"Third-party",actor:"Not named",status:"Disclosed"},
+  {org:"NVIDIA",region:"North America",sector:"Technology",dateISO:"2026-11-18",records:null,recordsLabel:"No compromise found",alleged:true,what:"Ransomware group claim; NVIDIA says no evidence of compromise",vector:"Ransomware",actor:"Unnamed",status:"Disputed"},
+  {org:"State of Colorado (myColorado)",region:"North America",sector:"Government",dateISO:"2026-11-23",records:100000,recordsLabel:"~100,000 people",what:"Residents' data exposed via the myColorado app",vector:"Not disclosed",actor:"Not named",status:"Disclosed"},
+  {org:"Yahoo",region:"North America",sector:"Technology",dateISO:"2026-11-24",records:null,recordsLabel:"Not quantified",alleged:true,what:"Hackers claim stolen Yahoo email data",vector:"Claimed breach",actor:"MedusaLocker (claimed)",status:"Claimed"},
+  {org:"Accenture",region:"North America",sector:"Professional services",dateISO:"2026-12-02",records:null,recordsLabel:"Undisclosed",alleged:true,what:"Confirmed compromise of an environment; claimed volume unverified",vector:"Not disclosed",actor:"Claimed",status:"Investigating"},
+  {org:"NRG Energy",region:"North America",sector:"Energy/Utility",dateISO:"2026-12-05",records:null,recordsLabel:"Limited customers",what:"Names, addresses, DOB of a limited number of current/prospective customers",vector:"Not disclosed",actor:"Not named",status:"Disclosed"},
+  {org:"Pipedream (Workday)",region:"North America",sector:"Technology",dateISO:"2026-12-04",records:null,recordsLabel:'"Some customers"',what:"Static API keys stolen & used against outside systems; Perplexity & Tasklet disrupted",vector:"Supply chain / API keys",actor:"Unnamed",status:"Taken offline"},
+  {org:"Liberty Mutual",region:"North America",sector:"Insurance",dateISO:"2026-12-05",records:null,recordsLabel:"Not stated",what:"Investigating breach after hackers emailed customers directly",vector:"Not disclosed",actor:"Not named",status:"Investigating"},
+  {org:"Deloitte",region:"North America",sector:"Professional services",dateISO:"2026-12-09",records:null,recordsLabel:"US payroll (SSNs)",what:"Payroll records breach exposed employee SSNs; staff notified 81 days later",vector:"Not disclosed",actor:"Not named",status:"Notifying"},
+  {org:"JPMorgan (dark-web claim)",region:"North America",sector:"Finance",dateISO:"2026-12-11",records:2700000000,recordsLabel:"2.7bn (denied)",alleged:true,what:"Dark-web claim of a breach; JPMorgan denies it",vector:"Not disclosed",actor:"Unnamed (claimed)",status:"Denied"},
+  {org:"DoorDash",region:"Global/Multi",sector:"Food delivery",dateISO:"2026-12-03",records:274000000,recordsLabel:"~274M emails (alleged)",alleged:true,what:"AI-tool-assisted exploit; names, emails, phones, delivery addresses; no passwords/cards",vector:"Vuln via AI tooling",actor:"The Cabal",status:"Disclosed"},
+  {org:"A.P. Moller–Maersk",region:"Global/Multi",sector:"Logistics",dateISO:"2026-11-18",records:null,recordsLabel:"Claims unverified",alleged:true,what:"Ransomware claim against contract logistics division",vector:"Ransomware",actor:"Unnamed",status:"Disputed"},
+  {org:"HashiCorp",region:"Global/Multi",sector:"Technology",dateISO:"2026-12-08",records:null,recordsLabel:"CI secrets",what:"CI infrastructure compromise; concern over signing credentials (Terraform)",vector:"Supply chain / CI",actor:"Not named",status:"Investigating"},
+  {org:"GitHub (Nx Console extension)",region:"Global/Multi",sector:"Technology",dateISO:"2026-12-09",records:null,recordsLabel:"~4,300 repos copied",what:"Compromised VS Code extension enabled OAuth token theft & repo copying",vector:"Supply chain",actor:"Not named",status:"Reported"},
+  {org:"Reserve Bank of New Zealand",region:"Global/Multi",sector:"Central bank",dateISO:"2026-12-10",records:null,recordsLabel:"No detail",what:"Took its website offline over security concerns (precautionary)",vector:"Precautionary",actor:"N/A",status:"Website offline"}
+];
+let DATA = EMBEDDED;        // replaced at runtime by incidents.xlsx / incidents.csv when present
+let DATA_SRC = 'built-in sample';
+
+// ---------- taxonomy ----------
+function sectorGroup(d){const s=d.sector.toLowerCase();
+  if(s.includes('health')||s.includes('aged')||s.includes('pharma'))return'Healthcare';
+  if(s.includes('retail')||s.includes('food')||s.includes('consumer'))return'Retail/Consumer';
+  if(s.includes('bank')||s.includes('finance')||s.includes('fintech')||s.includes('insur'))return'Finance/Insurance';
+  if(s.includes('tech')||s.includes('cloud')||s.includes('semis'))return'Technology';
+  if(s.includes('gov')||s.includes('postal'))return'Government';
+  if(s.includes('air')||s.includes('travel')||s.includes('transport')||s.includes('logist'))return'Travel/Transport';
+  if(s.includes('manufact')||s.includes('energy')||s.includes('utility'))return'Industrial/Energy';
+  if(s.includes('education'))return'Education';
+  if(s.includes('hospitality')||s.includes('gaming')||s.includes('entertain'))return'Hospitality/Leisure';
+  return'Other';}
+const VECTORS=[
+  {key:'Third-party / supply chain',color:'--s1',desc:"The victim was breached through a vendor, loyalty platform, payment processor, booking system or cloud dependency it does not directly control. One supplier compromise cascades to many brands at once.",test:v=>/third|supplier|provider|vendor|host|amadeus|apexx|arara/.test(v)},
+  {key:'Ransomware / extortion',color:'--s2',desc:"Data encrypted or stolen, then a leak-site countdown and ransom demand. Increasingly 'encryption-less' pure extortion run by named crews (2027 Dataleaks, The Cabal, Emperador).",test:v=>/ransom/.test(v)},
+  {key:'Stolen credentials / CI',color:'--s3',desc:"A token, API key or CI/build credential is stolen and reused — reaching identity systems and the software supply chain, far beyond a single mailbox.",test:v=>/token|api|ci|credential/.test(v)},
+  {key:'Social engineering / phishing',color:'--s4',desc:"Attackers manipulate a person into granting access or revealing credentials — still the most common first move into an environment.",test:v=>/social|phish/.test(v)},
+  {key:'Web skim / AI exploit',color:'--s5',desc:"Malicious code injected into checkout pages to steal card data, or AI tooling used to find and exploit a flaw at scale (DoorDash).",test:v=>/skim|ai/.test(v)},
+  {key:'Disruption / DDoS',color:'--s7',desc:"Flooding or precautionary takedowns that stop a service without necessarily stealing data (NAB outage, RBNZ site offline).",test:v=>/ddos|precaution/.test(v)},
+  {key:'Insider',color:'--s8',desc:"An employee or contractor misuses legitimate access to take data (Premise Health).",test:v=>/insider/.test(v)},
+  {key:'Not disclosed',color:'--s6',desc:"Cause not publicly confirmed — common early in an incident, and a reminder that many organisations never reveal how they were breached.",test:v=>true}
+];
+function vectorCat(d){const v=(d.vector||'').toLowerCase();for(const x of VECTORS)if(x.test(v))return x.key;return'Not disclosed';}
+function severity(d){
+  if(['Denied','Disputed','Claim unverified','Claimed'].includes(d.status))return'Unverified';
+  const sens=/health|aged|pharma|gov|postal|bank|finance|insur|fintech/i.test(d.sector);
+  const op=['Production halted','Online shopping down','Trading halt','Website offline','Taken offline','Extortion ongoing','Extortion confirmed'].includes(d.status);
+  if(op||(d.records>=5e6)||(d.records>=1e5&&sens))return'Critical';
+  if((d.records>=5e5)||(sens&&(d.records||d.status==='Notifying')))return'High';
+  if(d.records>=1e4)return'Medium';
+  return'Low';}
+const SEV={Critical:'--critical',High:'--serious',Medium:'--warning',Low:'--s6',Unverified:'--text-secondary'};
+const SEVORD={Critical:4,High:3,Medium:2,Low:1,Unverified:0};
+function isOpen(d){return['Investigating','Extortion ongoing','Extortion confirmed','Online shopping down','Trading halt','Website offline','Taken offline','Notifying','Production halted','Reported'].includes(d.status);}
+function whyMatters(d){
+  if(d.records&&d.records>=10000000)return"At this scale the breach touches a large share of a national population — the downstream risk is mass phishing and identity fraud, not a one-off inconvenience.";
+  if(sectorGroup(d)==='Healthcare')return"Health and treatment data is coercion-grade: it can't be reset like a password, so the harm is long-lived and the extortion leverage is high.";
+  if(vectorCat(d)==='Third-party / supply chain')return"The brand was breached through a supplier it doesn't control — your security posture is only as strong as your weakest vendor.";
+  if(vectorCat(d)==='Stolen credentials / CI')return"One stolen credential reached shared build/identity infrastructure — the blast radius is the software supply chain, not a single mailbox.";
+  if(['Production halted','Online shopping down','Website offline','Trading halt'].includes(d.status))return"The impact here is operational: attackers can simply stop a business, turning a data problem into a revenue and continuity problem.";
+  if(['Denied','Disputed','Claim unverified','Claimed'].includes(d.status))return"Treat with caution — the claim is unverified or denied. It still matters as signal: attacker claims shape reputational and market risk before they're confirmed.";
+  if(vectorCat(d)==='Insider')return"An insider, not an external hacker — monitoring of your own people's access matters as much as the perimeter.";
+  return"A reminder that mid-size organisations and their contact data are routine targets; the practical harm is more convincing scams aimed at those exposed.";}
+
+// ---------- state ----------
+const state={region:null,sector:null,vector:null,q:'',view:'exec'};
+let sortK='dateISO',sortDir=-1;
+const $=s=>document.querySelector(s);
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const SERIES=['--s1','--s2','--s3','--s4','--s5','--s6','--s7','--s8'];
+const esc=s=>(''+s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function fmtNum(n){if(n==null)return'—';if(n>=1e9)return(n/1e9).toFixed(n>=1e10?0:1).replace(/\.0$/,'')+'bn';if(n>=1e6)return(n/1e6).toFixed(n>=1e7?0:1).replace(/\.0$/,'')+'M';if(n>=1e3)return(n/1e3).toFixed(0)+'K';return''+n;}
+const dateLabel=iso=>new Date(iso+'T00:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short'});
+function match(d,except){
+  if(state.region&&except!=='region'&&d.region!==state.region)return false;
+  if(state.sector&&except!=='sector'&&sectorGroup(d)!==state.sector)return false;
+  if(state.vector&&except!=='vector'&&vectorCat(d)!==state.vector)return false;
+  if(state.q){const h=(d.org+' '+d.what+' '+d.actor+' '+d.sector+' '+d.vector+' '+d.status).toLowerCase();if(!h.includes(state.q))return false;}
+  return true;}
+const filtered=except=>DATA.filter(d=>match(d,except));
+
+// ---------- VIEW tabs ----------
+const VIEWS=[['exec','Executive','Risk posture & impact'],['ops','Operational','Live incident register'],['gov','Governance & Compliance','Frameworks & maturity'],['ti','Threat Intelligence','Patterns & actors']];
+function renderViewTabs(){
+  $('#vtabs').innerHTML=VIEWS.map(([k,t,s])=>`<button class="vtab${state.view===k?' on':''}" data-view="${k}">${t}<small>${s}</small></button>`).join('');
+}
+function switchView(v){state.view=v;document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on',el.id==='view-'+v));renderViewTabs();window.scrollTo({top:0,behavior:'smooth'});}
+
+// ---------- executive posture ----------
+function buildExec(){
+  const crit=DATA.filter(d=>severity(d)==='Critical').length,high=DATA.filter(d=>severity(d)==='High').length,
+        med=DATA.filter(d=>severity(d)==='Medium').length,low=DATA.filter(d=>severity(d)==='Low').length,unv=DATA.filter(d=>severity(d)==='Unverified').length;
+  const open=DATA.filter(isOpen).length,tp=DATA.filter(d=>vectorCat(d)==='Third-party / supply chain').length,tpPct=Math.round(tp/DATA.length*100);
+  const now=new Date('2026-12-13');
+  const last7=DATA.filter(d=>(now-new Date(d.dateISO))<=7*864e5).length,prev7=DATA.filter(d=>{const g=(now-new Date(d.dateISO))/864e5;return g>7&&g<=14;}).length;
+  const idx=Math.min(100,Math.round(50+crit*2+high*1+tpPct*0.15));
+  const seg=[['Critical',crit],['High',high],['Medium',med],['Low',low]],segTot=crit+high+med+low||1;
+  const sevHtml=`<div class="sevbar">${seg.map(([k,v])=>`<span style="width:${v/segTot*100}%;background:var(${SEV[k]})"></span>`).join('')}</div>
+    <div class="sevkey">${seg.map(([k,v])=>`<span><i style="background:var(${SEV[k]})"></i>${k} ${v}</span>`).join('')}${unv?`<span><i style="background:var(--text-secondary)"></i>Unverified ${unv}</span>`:''}</div>`;
+  const tiles=[
+    {t:'data',cls:'wide',label:'Incidents by severity',html:sevHtml,sub:'Derived from scale, sector sensitivity & operational impact'},
+    {t:'data',label:'External threat index',v:idx+'<span style="font-size:14px;color:var(--text-secondary)">/100</span>',sub:'Derived — weighted by critical/high events & supply-chain share'},
+    {t:'data',label:'Open incidents',v:open,sub:'Active / investigating / notifying / disrupted'},
+    {t:'data',label:'Third-party / vendor risk',v:tpPct+'%',sub:tp+' of '+DATA.length+' via a supplier or platform'},
+    {t:'data',label:'Risk trend (7d vs prior 7d)',html:`<div class="trend"><span class="ar" style="color:var(--${last7>=prev7?'critical':'good'})">${last7>=prev7?'▲':'▼'}</span><span class="ev" style="font-size:22px">${last7}</span><span style="color:var(--text-secondary);font-size:12px">vs ${prev7}</span></div>`,sub:'Disclosures accelerating into December'},
+    {t:'samp',label:'Overall cyber risk score',v:'72<span style="font-size:14px;color:var(--text-secondary)">/100</span>',sub:'Illustrative — fed by your GRC & control data'},
+    {t:'samp',label:'Mean time to detect (MTTD)',v:'—',sub:'Illustrative — from SIEM/EDR (Sentinel, Defender)'},
+    {t:'samp',label:'Mean time to respond (MTTR)',v:'—',sub:'Illustrative — from incident-response tooling'},
+    {t:'samp',label:'Systems patched',v:'—%',sub:'Illustrative — from Tenable / Qualys / Intune'},
+    {t:'samp',label:'Control effectiveness',v:'—',sub:'Illustrative — Essential Eight / ISO 27001 maturity'}
+  ];
+  $('#exec').innerHTML=tiles.map(t=>`<div class="etile ${t.t==='data'?'data':'samp'}${t.cls?' '+t.cls:''}"><div class="et">${esc(t.label)}<span class="tg ${t.t}">${t.t==='data'?'from data':'illustrative'}</span></div>${t.html?t.html:`<div class="ev">${t.v}</div>`}<div class="es">${esc(t.sub)}</div></div>`).join('');
+}
+
+// ---------- live KPIs ----------
+function buildKPIs(){
+  const rows=filtered();
+  const conf=rows.filter(d=>d.records&&!d.alleged).reduce((a,b)=>a+b.records,0);
+  const regions=new Set(rows.map(d=>d.region)).size,sectors=new Set(rows.map(sectorGroup)).size,open=rows.filter(isOpen).length;
+  const kp=[
+    {v:rows.length,l:'Incidents in view',n:DATA.length+' tracked in total'},
+    {v:fmtNum(conf),l:'Confirmed records / people',n:'Lower bound; excludes alleged'},
+    {v:open,l:'Open incidents',n:'in this view'},
+    {v:regions,l:'Regions',n:'of 5 worldwide'},
+    {v:sectors,l:'Sectors',n:'of 10 grouped'}
+  ];
+  $('#kpis').innerHTML=kp.map(k=>`<div class="kpi"><div class="v">${k.v}</div><div class="l">${k.l}</div><div class="n">${k.n}</div></div>`).join('');
+}
+
+// ---------- compare ----------
+function compute(sub){
+  const conf=sub.filter(d=>d.records&&!d.alleged).reduce((a,b)=>a+b.records,0),open=sub.filter(isOpen).length,tp=sub.filter(d=>vectorCat(d)==='Third-party / supply chain').length;
+  const crit=sub.filter(d=>['Critical','High'].includes(severity(d))).length;
+  const mode=fn=>{const m={};sub.forEach(d=>{const k=fn(d);m[k]=(m[k]||0)+1;});return Object.entries(m).sort((a,b)=>b[1]-a[1])[0];};
+  const ts=sub.length?mode(sectorGroup):null,tv=sub.length?mode(vectorCat):null;
+  return{n:sub.length,conf,open,tp,tpPct:sub.length?Math.round(tp/sub.length*100):0,crit,topSector:ts?ts[0]:'—',topVector:tv?tv[0]:'—'};}
+const regionSet=r=>r==='All'?DATA:DATA.filter(d=>d.region===r);
+function buildCompare(){
+  const A=compute(regionSet($('#cmpA').value)),B=compute(regionSet($('#cmpB').value));
+  const rows=[['Incidents',A.n,B.n,true],['Confirmed records',A.conf,B.conf,true,fmtNum(A.conf),fmtNum(B.conf)],['Critical + High severity',A.crit,B.crit,true],['Open incidents',A.open,B.open,true],['Third-party share',A.tpPct,B.tpPct,true,A.tpPct+'%',B.tpPct+'%'],['Top sector',A.topSector,B.topSector,false],['Top attack vector',A.topVector,B.topVector,false]];
+  $('#cmpBody').innerHTML=rows.map(r=>{const[m,av,bv,num,ad,bd]=r;
+    if(num){const mx=Math.max(av,bv,1),win=`win-${av>bv?'a':bv>av?'b':''}`;
+      return `<div class="cmprow ${win}"><div class="a"><span class="v">${ad!=null?ad:av}</span><div class="mbwrap"><div class="mb" style="width:${av/mx*100}%;margin-left:auto"></div></div></div><div class="m">${esc(m)}</div><div class="b"><span class="v">${bd!=null?bd:bv}</span><div class="mbwrap"><div class="mb" style="width:${bv/mx*100}%"></div></div></div></div>`;}
+    return `<div class="cmprow"><div class="a"><span class="v" style="font-weight:500">${esc(av)}</span></div><div class="m">${esc(m)}</div><div class="b"><span class="v" style="font-weight:500">${esc(bv)}</span></div></div>`;}).join('');
+}
+
+// ---------- bars ----------
+function hbars(el,rows,dim){
+  const max=Math.max(...rows.map(r=>r.v),1);
+  el.innerHTML=rows.map((r,i)=>{const c=r.color?cssv(r.color):cssv(SERIES[i%8]),w=Math.max(2,(r.v/max)*100),active=dim&&state[dim],sel=active&&state[dim]===r.key;
+    const cls='bar-row'+(dim?' clk':'')+(sel?' sel':(active?' dim':''));
+    const da=dim?`data-dim="${dim}" data-key="${esc(r.key)}"`:(r.incident!=null?`data-incident="${r.incident}"`:'');
+    return `<div class="${cls}" ${da} title="${esc(r.lab)}"><span class="lab">${esc(r.lab)}</span><div class="bar-track"><div class="bar-fill" style="width:${w}%;background:${c}"></div></div><span class="val">${r.disp!=null?r.disp:r.v}</span></div>`;}).join('');
+}
+function buildTop(){
+  const rows=filtered().filter(d=>d.records!=null&&d.status!=='Denied'&&d.status!=='Disputed').sort((a,b)=>b.records-a.records).slice(0,12).map(d=>({lab:d.org+(d.alleged?' *':''),v:Math.log10(d.records+1),disp:fmtNum(d.records),incident:DATA.indexOf(d)}));
+  if(!rows.length){$('#barTop').innerHTML='<div class="empty">No quantified incidents in this view.</div>';return;}
+  hbars($('#barTop'),rows,null);}
+function buildRegion(){const m={};filtered('region').forEach(d=>m[d.region]=(m[d.region]||0)+1);
+  hbars($('#barRegion'),Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({key:k,lab:k,v,disp:v})),'region');
+  $('#selRegion').innerHTML=state.region?'<span style="color:var(--s1);font-size:12px">● '+esc(state.region)+'</span>':'';}
+function buildSector(){const m={};filtered('sector').forEach(d=>{const g=sectorGroup(d);m[g]=(m[g]||0)+1;});
+  hbars($('#barSector'),Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({key:k,lab:k,v,disp:v})),'sector');
+  $('#selSector').innerHTML=state.sector?'<span style="color:var(--s1);font-size:12px">● '+esc(state.sector)+'</span>':'';}
+function buildSev(){const order=['Critical','High','Medium','Low','Unverified'],m={};filtered().forEach(d=>{const s=severity(d);m[s]=(m[s]||0)+1;});
+  hbars($('#barSev'),order.filter(k=>m[k]).map(k=>({key:k,lab:k,v:m[k],disp:m[k],color:SEV[k]})),null);}
+function buildDonut(){
+  const m={};filtered('vector').forEach(d=>{const c=vectorCat(d);m[c]=(m[c]||0)+1;});
+  const entries=VECTORS.map(x=>x.key).filter(k=>m[k]).map(k=>[k,m[k]]);
+  const total=entries.reduce((a,[,v])=>a+v,0)||1;let acc=0;const R=15.9155,C=2*Math.PI*R,colOf=k=>cssv(VECTORS.find(x=>x.key===k).color);
+  const svg=$('#donut');svg.innerHTML=`<circle cx="21" cy="21" r="${R}" fill="none" stroke="var(--card-2)" stroke-width="6"/>`;
+  entries.forEach(([k,v])=>{const len=v/total*C,off=C*0.25-acc,dim=state.vector&&state.vector!==k?0.3:1;
+    svg.innerHTML+=`<circle cx="21" cy="21" r="${R}" fill="none" stroke="${colOf(k)}" stroke-width="6" opacity="${dim}" stroke-dasharray="${len.toFixed(3)} ${(C-len).toFixed(3)}" stroke-dashoffset="${off.toFixed(3)}" transform="rotate(-90 21 21)" data-dim="vector" data-key="${esc(k)}"><title>${esc(k)}: ${v}</title></circle>`;acc+=len;});
+  svg.innerHTML+=`<text x="21" y="20" text-anchor="middle" font-size="7" font-weight="700" fill="var(--text-primary)">${total}</text><text x="21" y="26" text-anchor="middle" font-size="3.2" fill="var(--text-secondary)">shown</text>`;
+  $('#donutLegend').innerHTML=entries.map(([k,v])=>{const sel=state.vector===k,dim=state.vector&&!sel;
+    return `<div class="li${sel?' sel':''}${dim?' dim':''}" data-dim="vector" data-key="${esc(k)}"><span class="sw" style="background:${colOf(k)}"></span><span>${esc(k)}</span><span class="lv">${v}</span></div>`;}).join('');
+  $('#selVector').innerHTML=state.vector?'<span style="color:var(--s1);font-size:12px">● filtered</span>':'';}
+function buildTimeline(){
+  const start=new Date('2026-11-13T00:00:00'),days=31,b=Array.from({length:days},()=>0);
+  filtered().forEach(d=>{const i=Math.round((new Date(d.dateISO+'T00:00:00')-start)/864e5);if(i>=0&&i<days)b[i]++;});
+  const max=Math.max(...b,1);
+  $('#timeline').innerHTML=b.map((v,i)=>{const dt=new Date(start.getTime()+i*864e5),lab=dt.toLocaleDateString('en-AU',{day:'numeric',month:'short'});const h=v===0?2:(v/max)*130;return `<div class="col" title="${lab}: ${v} disclosed"><div class="stick" style="height:${h}px;${v===0?'opacity:.3':''}"></div></div>`;}).join('');}
+
+// ---------- attack & actors ----------
+function buildAttack(){
+  const counts={};DATA.forEach(d=>{const c=vectorCat(d);counts[c]=(counts[c]||0)+1;});
+  $('#attack').innerHTML=VECTORS.filter(v=>counts[v.key]).map(v=>{const ex=DATA.filter(d=>vectorCat(d)===v.key).slice(0,3).map(d=>d.org).join(', '),sel=state.vector===v.key;
+    return `<div class="atk-item${sel?' sel':''}" data-dim="vector" data-key="${esc(v.key)}"><div class="ah"><span class="ad" style="background:${cssv(v.color)}"></span><h4>${esc(v.key)}</h4><span class="ac">${counts[v.key]} incident${counts[v.key]>1?'s':''}</span></div><p>${esc(v.desc)}</p><div class="ex"><b>Seen in:</b> ${esc(ex)}${counts[v.key]>3?'…':''}</div></div>`;}).join('');
+}
+const ACTORS=[
+  {n:'2027 Dataleaks',d:'Extortion/leak-site crew behind much of the Australian healthcare & aged-care wave.'},
+  {n:'The Cabal',d:'Newer extortion group; claimed DoorDash and (with Emperador) Nestlé.'},
+  {n:'Emperador',d:'Claimed the Nestlé corporate-identity dataset alongside The Cabal.'},
+  {n:'KrimCo',d:'Seller linked to the Woolworths data advertised for sale.'},
+  {n:'MedusaLocker',d:'Ransomware group; claimed the Yahoo email-data breach.'},
+  {n:'LAPSUS$',d:'Named in an earlier AstraZeneca-linked incident.'}
+];
+function buildActors(){
+  $('#actors').innerHTML=ACTORS.map(a=>{const c=DATA.filter(d=>d.actor.toLowerCase().includes(a.n.toLowerCase())).length;
+    return `<div class="actor" data-actor="${esc(a.n)}"><div class="an"><h4>${esc(a.n)}</h4><span class="ac">${c} incident${c!==1?'s':''}</span></div><p>${esc(a.d)}</p></div>`;}).join('');
+}
+
+// ---------- governance: Essential Eight + frameworks ----------
+const E8=[
+  ['Application control',1],['Patch applications',2],['Microsoft Office macro settings',2],['User application hardening',1],
+  ['Restrict administrative privileges',2],['Patch operating systems',2],['Multi-factor authentication',3],['Regular backups',3]
+];
+const E8_TARGET=2;
+function buildE8(){
+  $('#e8').innerHTML=E8.map(([name,lv],i)=>{
+    const segs=[1,2,3].map(s=>{const filled=s<=lv,meets=lv>=E8_TARGET;const cls='e8-seg'+(filled?(meets?' f':' u'):'')+(s===E8_TARGET?' tgt':'');return `<div class="${cls}"></div>`;}).join('');
+    return `<div class="e8-row"><div class="en"><span class="enn">${i+1}</span>${esc(name)}</div><div class="e8-meter">${segs}</div><div class="e8-lv"><b>ML${lv}</b> / tgt ML${E8_TARGET}</div></div>`;}).join('');
+}
+const FRAMEWORKS=[
+  ['ACSC Essential Eight','Baseline mitigation strategies (AU)','Partial — ML1–2',' --warning'],
+  ['ISO/IEC 27001','Information security management system','In progress','--warning'],
+  ['NIST Cybersecurity Framework 2.0','Govern / Identify / Protect / Detect / Respond / Recover','Mapped','--good'],
+  ['ASD / ACSC guidance','Australian Signals Directorate advisories','Monitored','--good'],
+  ['SOCI Act obligations','Security of Critical Infrastructure (where applicable)','Applicable','--warning'],
+  ['Privacy Act 1988 & NDB scheme','Notifiable Data Breaches obligations','Active','--good']
+];
+function buildFrameworks(){
+  $('#frameworks').innerHTML=FRAMEWORKS.map(([f,r,s,c])=>`<tr><td><b>${esc(f)}</b></td><td style="color:var(--text-secondary)">${esc(r)}</td><td><span class="badge" style="background:color-mix(in srgb,var(${c.trim()}) 22%,transparent);color:var(--text-primary)">${esc(s)}</span></td></tr>`).join('');
+  const gt=[['72/100','Overall risk score'],['6','Open audit findings'],['3','Overdue risk treatments'],['78%','Control effectiveness']];
+  $('#gtiles').innerHTML=gt.map(([v,l])=>`<div class="gt"><div class="v">${v}</div><div class="l">${esc(l)} <span style="opacity:.7">· illustrative</span></div></div>`).join('');
+}
+
+// ---------- table ----------
+function renderTable(){
+  let rows=filtered();
+  rows.sort((a,b)=>{let x,y;if(sortK==='severity'){x=SEVORD[severity(a)];y=SEVORD[severity(b)];}else{x=a[sortK];y=b[sortK];if(sortK==='records'){x=x||-1;y=y||-1;}}return x<y?-sortDir:x>y?sortDir:0;});
+  $('#count').textContent=`${rows.length} of ${DATA.length} shown`;
+  if(!rows.length){$('#tbody').innerHTML=`<tr><td colspan="8" class="empty">No incidents match these filters.</td></tr>`;return;}
+  $('#tbody').innerHTML=rows.map(d=>{const idx=DATA.indexOf(d),pill=d.region==='Australia'?'au':'gl',sev=severity(d);
+    const rec=(esc(d.recordsLabel||'—'))+(d.alleged?'<span class="tag">alleged</span>':'');
+    const svbg=sev==='Unverified'?'var(--text-secondary)':`var(${SEV[sev]})`,svfg=sev==='Medium'?'#0b0b0b':'#fff';
+    return `<tr data-incident="${idx}"><td class="org">${esc(d.org)}</td><td><span class="sv" style="background:${svbg};color:${svfg}">${sev}</span></td><td><span class="pill ${pill}">${esc(d.region)}</span></td><td>${esc(d.sector)}</td><td class="rec">${dateLabel(d.dateISO)}</td><td class="rec">${rec}</td><td>${esc(d.vector)}</td><td><span class="st" style="background:color-mix(in srgb,var(${SEV[sev]}) 20%,transparent);color:var(--text-primary)">${esc(d.status)}</span></td></tr>`;}).join('');
+}
+
+// ---------- chips / region tabs ----------
+function renderChips(){
+  const parts=[];if(state.region)parts.push(['region',state.region]);if(state.sector)parts.push(['sector',state.sector]);if(state.vector)parts.push(['vector',state.vector]);if(state.q)parts.push(['q','“'+state.q+'”']);
+  const el=$('#chips');if(!parts.length){el.innerHTML='<span class="hint">No filters active — use the region pills or click any chart / attack card to drill in. Filters apply across all four views.</span>';return;}
+  el.innerHTML=parts.map(([d,l])=>`<span class="chip">${esc(l)}<span class="x" data-clear="${d}">×</span></span>`).join('')+`<button class="clr" id="clrAll">Clear all</button>`;}
+function renderTabs(){
+  const regions=['All',...[...new Set(DATA.map(d=>d.region))]];
+  $('#tabs').innerHTML=regions.map(r=>{const on=(r==='All'&&!state.region)||state.region===r;return `<button class="tab${on?' on':''}" data-region="${esc(r)}">${esc(r)}${r==='All'?'':' '+DATA.filter(d=>d.region===r).length}</button>`;}).join('');}
+
+// ---------- drawer ----------
+function openDrawer(idx){
+  const d=DATA[idx],pill=d.region==='Australia'?'au':'gl',sev=severity(d);
+  const svbg=sev==='Unverified'?'var(--text-secondary)':`var(${SEV[sev]})`,svfg=sev==='Medium'?'#0b0b0b':'#fff';
+  $('#drawer').innerHTML=`<div class="dh"><button class="close" id="dClose">×</button><h3>${esc(d.org)}</h3><div class="dmeta"><span class="sv" style="background:${svbg};color:${svfg}">${sev}</span><span class="pill ${pill}">${esc(d.region)}</span><span class="pill">${esc(d.sector)}</span><span class="st" style="background:color-mix(in srgb,var(${SEV[sev]}) 22%,transparent);color:var(--text-primary)">${esc(d.status)}</span></div></div>
+    <div class="body">
+      <div class="field"><div class="fl">Affected</div><div class="fv big">${esc(d.recordsLabel||'—')}${d.alleged?'<span class="tag">alleged</span>':''}</div></div>
+      <div class="field"><div class="fl">Date disclosed</div><div class="fv">${dateLabel(d.dateISO)} 2026</div></div>
+      <div class="field"><div class="fl">What happened &amp; data exposed</div><div class="fv">${esc(d.what)}</div></div>
+      <div class="field"><div class="fl">Cause / attack vector</div><div class="fv">${esc(d.vector)} <span style="color:var(--text-secondary)">· ${esc(vectorCat(d))}</span></div></div>
+      <div class="field"><div class="fl">Threat actor</div><div class="fv">${esc(d.actor)}</div></div>
+      <div class="why"><div class="fl">Why it matters</div>${esc(whyMatters(d))}</div>
+    </div>`;
+  $('#drawer').classList.add('on');$('#scrim').classList.add('on');$('#dClose').onclick=closeDrawer;}
+function closeDrawer(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');}
+
+// ---------- references ----------
+const REFS={
+  "Australian breach wave":[["techAU — worst cyber month on record","https://techau.com.au/australias-worst-cyber-month-on-record-more-than-25-organisations-hit-in-just-10-days/"],["UpGuard — Australia's data breach spree","https://www.upguard.com/blog/australia-data-breach-spree"],["TweakTown — 25 attacks in 10 days","https://www.tweaktown.com/news/115213/australias-worst-cyber-month-on-record-25-attacks-in-10-days-from-banks-to-groceries/index.html"],["PlayCISO — breach index","https://playciso.com/breach-index"]],
+  "Australia Post & Woolworths":[["BleepingComputer — Australia Post 5M","https://bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers"],["SecurityWeek — Australia Post 5.3M","https://www.securityweek.com/australia-post-data-breach-impacts-5-3-million-people/"],["Security Affairs — Australia Post","https://securityaffairs.com/205106/data-breach/5-3-million-people-affected-by-australia-post-data-breach.html"],["Beinsure — Woolworths 14M","https://beinsure.com/news/woolworths-cyberattack-exposes-database-of-14-mn-australian-customers/"]],
+  "Global roundups (December)":[["PrivacyGuides — roundup Dec 4–10","https://www.privacyguides.org/news/2026/12/11/data-breach-roundup-dec-4-10-2026/"],["Kaseya — Week in Breach, Dec 9","https://www.kaseya.com/blog/the-week-in-breach-news-12-09-26/"],["The Cyber Sec Guru — recap Dec 12","https://thecybersecguru.com/recap/the-cyber-sec-guru-weekly-recap-december-12-2026/"],["Security Boulevard — top 10 of the week","https://securityboulevard.com/2026/12/top-10-breaches-of-the-week-18/"],["HackMageddon — Dec 2026 timeline","https://www.hackmageddon.com/2026/12/02/december-2026-cyber-attacks-timeline/"],["CX Today — 2026 breach register","https://cxtoday.com/data-breaches-2026-list"],["Vanguard — 10 major companies hit","https://www.vanguardngr.com/2026/12/10-major-companies-hit-by-cyberattacks-and-data-breaches-in-2026/"]],
+  "Global roundups (November)":[["IT Governance / grc — Nov 2026","https://grcsolutions.io/global-data-breaches-and-cyber-attacks-in-november-2026/"],["CM-Alliance — November 2026","https://www.cm-alliance.com/cybersecurity-blog/cyber-attacks-breaches-ransomware-november-2026"],["Strobes — top breaches Nov 2026","https://strobes.co/blog/top-data-breaches-november-2026/"],["Axis Intelligence — breach tracker","https://axis-intelligence.com/data-breach-tracker/"]]
+};
+function buildRefs(){const html=Object.entries(REFS).map(([g,list])=>`<div class="rg"><h4>${esc(g)}</h4>${list.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join('')}</div>`).join('');['#refs','#refsBottom'].forEach(id=>{const el=$(id);if(el)el.innerHTML=html;});}
+
+// ---------- orchestration ----------
+function redraw(){buildKPIs();buildTop();buildRegion();buildSector();buildSev();buildDonut();buildTimeline();buildAttack();renderTable();renderChips();renderTabs();}
+function staticBuild(){buildExec();buildCompare();buildActors();buildE8();buildFrameworks();buildRefs();}
+function toggle(dim,key){state[dim]=state[dim]===key?null:key;redraw();}
+
+document.addEventListener('click',e=>{
+  const vt=e.target.closest('[data-view]');if(vt){switchView(vt.dataset.view);return;}
+  const bar=e.target.closest('[data-dim]');if(bar){toggle(bar.dataset.dim,bar.dataset.key);return;}
+  const act=e.target.closest('[data-actor]');if(act){state.q=act.dataset.actor.toLowerCase();$('#search').value=act.dataset.actor;switchView('ops');redraw();return;}
+  const inc=e.target.closest('[data-incident]');if(inc){openDrawer(+inc.dataset.incident);return;}
+  const tab=e.target.closest('[data-region]');if(tab){state.region=tab.dataset.region==='All'?null:tab.dataset.region;redraw();return;}
+  const x=e.target.closest('[data-clear]');if(x){state[x.dataset.clear]=x.dataset.clear==='q'?'':null;if(x.dataset.clear==='q')$('#search').value='';redraw();return;}
+  if(e.target.id==='clrAll'){state.region=state.sector=state.vector=null;state.q='';$('#search').value='';redraw();return;}
+});
+$('#scrim').addEventListener('click',closeDrawer);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
+$('#search').addEventListener('input',e=>{state.q=e.target.value.toLowerCase().trim();redraw();});
+document.querySelectorAll('thead th').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;if(k===sortK)sortDir*=-1;else{sortK=k;sortDir=(k==='records'||k==='dateISO'||k==='severity')?-1:1;}document.querySelectorAll('thead th .ar').forEach(a=>a.remove());th.insertAdjacentHTML('beforeend',` <span class="ar">${sortDir<0?'▼':'▲'}</span>`);renderTable();}));
+$('#themeBtn').addEventListener('click',()=>{const cur=document.documentElement.getAttribute('data-theme');document.documentElement.setAttribute('data-theme',cur==='light'?'dark':'light');staticBuild();redraw();});
+function initCompareSelects(){const opts=['All',...[...new Set(DATA.map(d=>d.region))]];
+  $('#cmpA').innerHTML=opts.map(o=>`<option${o==='Australia'?' selected':''}>${o}</option>`).join('');
+  $('#cmpB').innerHTML=opts.map(o=>`<option${o==='North America'?' selected':''}>${o}</option>`).join('');}
+$('#cmpA').addEventListener('change',buildCompare);
+$('#cmpB').addEventListener('change',buildCompare);
+
+function updateSourceNote(){const el=$('#srcNote');if(!el)return;
+  el.classList.toggle('fallback',DATA_SRC==='built-in sample');
+  el.innerHTML=`<span class="dd"></span>Data source: <b>${esc(DATA_SRC)}</b> · ${DATA.length} incidents loaded.${DATA_SRC==='built-in sample'?' (Add an <b>incidents.xlsx</b> or <b>incidents.csv</b> beside this page — e.g. in your GitHub repo — to drive it from your own data.)':' Edit that file and re-publish to update the dashboard.'}`;}
+
+function init(){renderViewTabs();initCompareSelects();staticBuild();redraw();updateSourceNote();}
+
+// ---- external data loading (Excel / CSV), so updating the file updates the dashboard ----
+function normDate(v){
+  if(v==null||v==='')return'2026-12-01';
+  if(v instanceof Date)return v.toISOString().slice(0,10);
+  if(typeof v==='number')return new Date(Date.UTC(1899,11,30)+v*864e5).toISOString().slice(0,10);
+  const s=(''+v).trim();if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+  const d=new Date(s);return isNaN(d)?'2026-12-01':d.toISOString().slice(0,10);}
+function parseCSV(text){
+  const rows=[];let f='',row=[],q=false;const push=()=>{row.push(f);f='';};const end=()=>{push();rows.push(row);row=[];};
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
+    else{if(c==='"')q=true;else if(c===',')push();else if(c==='\n')end();else if(c!=='\r')f+=c;}}
+  if(f.length||row.length)end();
+  if(!rows.length)return[];
+  const hdr=rows.shift().map(h=>h.trim());
+  return rows.filter(r=>r.some(x=>x!==''&&x!=null)).map(r=>{const o={};hdr.forEach((h,j)=>o[h]=r[j]!=null?r[j]:'');return o;});}
+function mapRow(o){
+  const g=(...names)=>{for(const n of names)for(const k in o){if(k.trim().toLowerCase()===n)return o[k];}return'';};
+  const recRaw=(''+g('records','record count')).replace(/[,\s]/g,'');
+  return{org:(''+g('organisation','organization','org')).trim(),region:(''+g('region')).trim()||'Global/Multi',
+    sector:(''+g('sector')).trim()||'Other',dateISO:normDate(g('date','dateiso','date disclosed')),
+    records:recRaw&&!isNaN(+recRaw)?+recRaw:null,recordsLabel:(''+g('records label','recordslabel','affected')).trim()||'—',
+    alleged:/^(y|yes|true|1)$/i.test((''+g('alleged')).trim()),
+    what:(''+g('what happened','what','what happened & data exposed','description')).trim(),
+    vector:(''+g('vector','cause','cause / vector')).trim()||'Not disclosed',
+    actor:(''+g('actor','threat actor')).trim()||'Not disclosed',
+    status:(''+g('status')).trim()||'Disclosed'};}
+async function loadData(){
+  const bust='?v='+Date.now();
+  try{if(window.XLSX){const r=await fetch('incidents.xlsx'+bust);if(r.ok){
+    const wb=XLSX.read(await r.arrayBuffer(),{cellDates:true});const ws=wb.Sheets[wb.SheetNames[0]];
+    const d=XLSX.utils.sheet_to_json(ws,{defval:''}).map(mapRow).filter(x=>x.org);
+    if(d.length)return{data:d,src:'incidents.xlsx'};}}}catch(e){}
+  try{const r=await fetch('incidents.csv'+bust);if(r.ok){
+    const d=parseCSV(await r.text()).map(mapRow).filter(x=>x.org);
+    if(d.length)return{data:d,src:'incidents.csv'};}}catch(e){}
+  return{data:EMBEDDED,src:'built-in sample'};}
+
+loadData().then(res=>{DATA=res.data;DATA_SRC=res.src;init();}).catch(()=>{DATA=EMBEDDED;DATA_SRC='built-in sample';init();});
+</script>
+</body>
+</html>

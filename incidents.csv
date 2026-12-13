@@ -1,0 +1,64 @@
+Organisation,Region,Sector,Date,Records,Records label,Alleged,What happened,Vector,Actor,Status
+Coles,Australia,Retail,2026-11-16,,None confirmed,,"IT-environment incident; no evidence customer, staff or supplier data taken",Not disclosed,Not disclosed,Contained
+Flight Centre,Australia,Travel,2026-11-26,500000,"~500,000 customers",,"Overseas accommodation booking system; names, some passport details",Third-party supplier,Not disclosed,Disclosed
+Lorna Jane,Australia,Retail,2026-11-30,,Not stated,,Third-party supplier breach,Third-party,Not disclosed,Reported
+Dan Murphy's (Endeavour),Australia,Retail,2026-12-03,,<0.5% of members,,"My Dan's loyalty data: names, emails, phones, DOB; shared systems with Woolworths",Not disclosed,Not disclosed,Disclosed
+Monash IVF,Australia,Healthcare,2026-12-04,18395,"~18,395 client IDs",yes,"Fertility/treatment records, Medicare, financial data copied; extortion deadline 13 Dec",Social engineering + web vuln,2027 Dataleaks,Extortion ongoing
+Woolworths Group,Australia,Retail,2026-12-04,14000000,~14 million records,,Customer & Everyday Rewards DB accessed; advertised on a Russian-language forum; online shopping shut AU & NZ,Not disclosed,KrimCo (claimed),Online shopping down
+Australia Post,Australia,Government/Postal,2026-12-08,5300000,~5.3M + 335K staff,,"Customer name/address/email and staff data (DOB, salary, super); no banking/ID docs",Pre-production test environments,Not disclosed,Notifying
+4WD Supacentre,Australia,Retail,2026-12-09,,Checkout cards 30 Nov–9 Dec,,Website tampering consistent with web skimming at checkout,Web skimming,Unknown,Investigating
+NAB,Australia,Banking,2026-12-09,,None (outage),,Internet banking & app offline 2–3 hrs; no data taken,DDoS,Unclaimed,Resolved
+Bunnings (Wesfarmers),Australia,Retail,2026-12-10,70000,"~70,000 records",,"Customer & supplier names, emails, some phones; no cards/DOB/passwords",Account-linked vuln,Not disclosed,Disclosed
+Crown Resorts,Australia,Hospitality/Gaming,2026-12-10,10000,"~10,000 members",,Crown Rewards member data via a third-party provider,Third-party provider,Not disclosed,Disclosed
+Boost Juice (Retail Zoo),Australia,Food/Retail,2026-12-10,15000,"~15,000 members",,"Vibe Rewards: names, DOB, gender, mobile, email, postcode",Third-party loyalty provider,Not disclosed,Disclosed
+Qld Dept of Justice,Australia,Government,2026-12-10,,Not stated,,Government information may have been obtained,Phishing-linked,Not disclosed,Investigating
+Regional Australia Bank,Australia,Banking,2026-12-10,,Not stated,,Responding to incident; core banking reportedly not compromised,Not disclosed,Not disclosed,Investigating
+ForHealth Group,Australia,Healthcare,2026-12-08,,Not stated,,Some personal information accessed; listed on leak site,Not disclosed,2027 Dataleaks,Disclosed
+Black Dog Institute,Australia,Healthcare/Charity,2026-12-10,,Not stated,,Urged donors to cancel bank cards as a precaution,Not disclosed,Not disclosed,Precautionary
+4Cyte Pathology,Australia,Healthcare,2026-12-08,,Some staff records,,"Unauthorised access on one device, contained; no test results accessed",Not disclosed,2027 Dataleaks,Contained
+"Aged-care/health cluster (Regis, Estia, Cabrini, Albury Wodonga, Mind Australia, Latrobe CHS)",Australia,Aged care/Healthcare,2026-12-07,,Not stated,,Acknowledged incidents after being listed on the extortion leak site,Not disclosed,2027 Dataleaks,Disclosed
+Megaport / Latitude.sh,Australia,Technology/Cloud,2026-12-08,,Limited customer details,,Back-office DB accessed; Latitude.sh cloud unit affected; core network unaffected; trading halt,Not disclosed,Not named,Trading halt
+McPherson's,Australia,Consumer goods,2026-12-10,,Impact unconfirmed,,Unauthorised access disrupted order fulfilment; contained,Not disclosed,Not disclosed,Contained
+TFE Hotels,Australia,Hospitality,2026-12-07,,Guest contact details,,Guest booking data accessed; no financial/ID; app access restricted,Not disclosed,Not disclosed,Disclosed
+PetSure,Australia,Insurance,2026-12-05,,Limited customers,,Cloud storage behind customer portal accessed; names & contact details,Not disclosed,Not disclosed,Contained
+Village Roadshow / SEA LIFE Melbourne,Australia,Entertainment,2026-12-08,,Not quantified,,"Third-party ticketing/booking breach; guest contact details, ticket barcodes; no payment",Third-party,Not disclosed,Disclosed
+JB Hi-Fi & Officeworks,Australia,Retail,2026-12-08,,Not quantified,,Shared review partner hacked; JB Hi-Fi portal exposed contact & partial payment info via host,Third-party / hosting,Not disclosed,Disclosed
+James Cook University,Australia,Education,2026-12-10,,Singapore students,,Late-November intrusion exposed current & former student data,Not disclosed,Not disclosed,Confirmed
+Malaysia Airlines,Asia,Airline,2026-11-01,,Not quantified,,Customer booking data via Amadeus exposed,Third-party (Amadeus),Not named,Reported
+HYBE,Asia,Entertainment,2026-11-02,,Not quantified,,Employee medical records and financial details exposed,Unknown,Not named,Notifying
+SEGA (via Arara),Asia,Technology/Gaming,2026-11-09,2196044,"2,196,044 emails",,Email addresses exposed via marketing supplier; no passwords/cards,Third-party (Arara),Not named,Disclosed
+Nitori Holdings,Asia,Retail,2026-11-09,37620000,up to 37.6M (max),yes,Up to 37.62M customer records may have leaked (organisation's maximum),Not disclosed,Not named,Investigating
+TSMC,Asia,Manufacturing/Semis,2026-11-12,46000,"46,000 (claimed)",yes,Records claimed stolen,Not disclosed,Claimed,Claimed
+City of Osaka (via TKC/Arara),Asia,Government,2026-11-13,1078713,"1,078,713 emails",,Email addresses of residents who received city admin emails,Third-party,Not named,Disclosed
+KEPCO,Asia,Energy/Utility,2026-11-22,1520000,~1.52M people,,"IDs, contact & banking details, billing and employee records",Not disclosed,Not named,Disclosed
+PAYCO (NHN),Asia,Fintech,2026-12-06,5700000,~5.7M users + 360K merchants,,"Connection IDs, membership numbers, names, mobiles, refund account details",Not disclosed,Not named,Disclosed
+Samsung Electronics,Asia,Technology,2026-12-09,,Tens of GB internal,,Compromised contractor token gave cloud access to internal files,Compromised token,Not named,Reported
+LG Energy Solution,Asia,Manufacturing,2026-12-06,,Operational (no data),,"Cyberattack forced shutdown of all 15 plants worldwide, incl. 8 US battery plants",Not identified,Not named,Production halted
+Maileva (La Poste),Europe,Postal/Services,2026-11-14,22000000,22 million people,,Names and postal addresses taken; some letter contents accessed,Not disclosed,Not named,Disclosed
+Transport for London,Europe,Transport/Government,2026-11-18,265000,"~265,000 (potential)",,Customer data potentially exposed,Not disclosed,Not named,Investigating
+Norwegian Air / Widerøe,Europe,Airline,2026-11-13,144249,"144,249 travellers",,Traveller data exposed via Amadeus,Third-party (Amadeus),Not named,Disclosed
+"Bazaarvoice vendor (Hornbach, Netrauta, Power, Betty Bossi)",Europe,Retail,2026-12-02,,No count published,,"Order data, emails, names exposed via US vendor Bazaarvoice",Third-party (Bazaarvoice),Not named,Disclosed
+Sonnen-Gesundheitszentrum,Europe,Healthcare,2026-12-07,225000,"up to 225,000 patients",,Ransomware accessed patient data; core systems offline; back to paper,Ransomware,Unknown,Extortion confirmed
+Nestlé,Europe,Consumer goods,2026-12-10,,No count,,"Unauthorised access to employee, consumer & partner data (Microsoft Entra ID)",Not disclosed,Emperador & The Cabal (claimed),Disputed
+Ryanair (via APEXX),Europe,Airline,2026-12-11,500000,"~500,000 passengers",,"Names, contact details & booking references via payment provider APEXX",Third-party payment provider,Not named,Confirmed
+AstraZeneca,Europe,Pharma/Healthcare,2026-12-08,751000,"751,000+ (claimed)",yes,"Hackers claim names, contact, DOB & clinical histories; 1-day extortion ultimatum",Ransomware/extortion,Unnamed (earlier LAPSUS$),Claim unverified
+Michigan State University,North America,Education,2026-11-03,,Not quantified,yes,Ransomware gang claims theft of university data,Ransomware,Unnamed gang,Claimed
+Delta Dental of Missouri,North America,Insurance/Health,2026-11-05,48500,"~48,500 (claimed)",yes,Email addresses claimed exposed,Not disclosed,Claimed,Claimed
+Amplifon Americas,North America,Healthcare,2026-11-06,1332826,"1,332,826 people",,"Names, DOB, government IDs, health & insurance info, SSNs/financial for some",Not disclosed,Not named,Notifying
+Premise Health,North America,Healthcare,2026-11-06,2760238,"2,760,238 people",,Company data taken by an employee (insider),Insider,Insider,Notifying
+Uber (via Fireworks AI),North America,Technology,2026-11-13,149346,"149,346 people",,Driver licence information exposed via AI vendor,Third-party (Fireworks AI),Not named,Disclosed
+JPMorgan Chase (vendors),North America,Finance,2026-11-19,16000,"16,000+ emails",,Email addresses exposed via third-party vendors,Third-party,Not named,Disclosed
+NVIDIA,North America,Technology,2026-11-18,,No compromise found,yes,Ransomware group claim; NVIDIA says no evidence of compromise,Ransomware,Unnamed,Disputed
+State of Colorado (myColorado),North America,Government,2026-11-23,100000,"~100,000 people",,Residents' data exposed via the myColorado app,Not disclosed,Not named,Disclosed
+Yahoo,North America,Technology,2026-11-24,,Not quantified,yes,Hackers claim stolen Yahoo email data,Claimed breach,MedusaLocker (claimed),Claimed
+Accenture,North America,Professional services,2026-12-02,,Undisclosed,yes,Confirmed compromise of an environment; claimed volume unverified,Not disclosed,Claimed,Investigating
+NRG Energy,North America,Energy/Utility,2026-12-05,,Limited customers,,"Names, addresses, DOB of a limited number of current/prospective customers",Not disclosed,Not named,Disclosed
+Pipedream (Workday),North America,Technology,2026-12-04,,"""Some customers""",,Static API keys stolen & used against outside systems; Perplexity & Tasklet disrupted,Supply chain / API keys,Unnamed,Taken offline
+Liberty Mutual,North America,Insurance,2026-12-05,,Not stated,,Investigating breach after hackers emailed customers directly,Not disclosed,Not named,Investigating
+Deloitte,North America,Professional services,2026-12-09,,US payroll (SSNs),,Payroll records breach exposed employee SSNs; staff notified 81 days later,Not disclosed,Not named,Notifying
+JPMorgan (dark-web claim),North America,Finance,2026-12-11,2700000000,2.7bn (denied),yes,Dark-web claim of a breach; JPMorgan denies it,Not disclosed,Unnamed (claimed),Denied
+DoorDash,Global/Multi,Food delivery,2026-12-03,274000000,~274M emails (alleged),yes,"AI-tool-assisted exploit; names, emails, phones, delivery addresses; no passwords/cards",Vuln via AI tooling,The Cabal,Disclosed
+A.P. Moller–Maersk,Global/Multi,Logistics,2026-11-18,,Claims unverified,yes,Ransomware claim against contract logistics division,Ransomware,Unnamed,Disputed
+HashiCorp,Global/Multi,Technology,2026-12-08,,CI secrets,,CI infrastructure compromise; concern over signing credentials (Terraform),Supply chain / CI,Not named,Investigating
+GitHub (Nx Console extension),Global/Multi,Technology,2026-12-09,,"~4,300 repos copied",,Compromised VS Code extension enabled OAuth token theft & repo copying,Supply chain,Not named,Reported
+Reserve Bank of New Zealand,Global/Multi,Central bank,2026-12-10,,No detail,,Took its website offline over security concerns (precautionary),Precautionary,N/A,Website offline
