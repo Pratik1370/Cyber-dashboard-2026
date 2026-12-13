@@ -725,8 +725,10 @@ $('#cmpA').addEventListener('change',buildCompare);
 $('#cmpB').addEventListener('change',buildCompare);
 
 function updateSourceNote(){const el=$('#srcNote');if(!el)return;
-  el.classList.toggle('fallback',DATA_SRC==='built-in sample');
-  el.innerHTML=`<span class="dd"></span>Data source: <b>${esc(DATA_SRC)}</b> · ${DATA.length} incidents loaded.${DATA_SRC==='built-in sample'?' (Add an <b>incidents.xlsx</b> or <b>incidents.csv</b> beside this page — e.g. in your GitHub repo — to drive it from your own data.)':''}`;}
+  el.classList.remove('fallback');
+  const latest=DATA.map(d=>d.dateISO).sort().pop();
+  const lbl=latest?new Date(latest+'T00:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'}):'';
+  el.innerHTML=`<span class="dd"></span>Updated weekly · <b>${DATA.length}</b> incidents tracked${lbl?` · latest disclosure <b>${lbl}</b>`:''}`;}
 
 function init(){renderViewTabs();initCompareSelects();staticBuild();redraw();updateSourceNote();}
 
